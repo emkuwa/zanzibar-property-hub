@@ -162,6 +162,8 @@ for (const route of paths) {
   }
   for (const link of doc.querySelectorAll("a[href]")) {
     const href = link.getAttribute("href");
+    const target = new URL(href, "https://www.zanziinvest.com");
+    if (target.origin === "https://www.zanziinvest.com") check(![...target.searchParams.keys()].some(k => /^(utm_|fbclid$|gclid$)/i.test(k)), `Tracking parameter in internal link: ${route} -> ${href}`);
     if (href.startsWith("/") && !href.startsWith("//"))
       check(
         paths.includes(new URL(href, "https://www.zanziinvest.com").pathname),
