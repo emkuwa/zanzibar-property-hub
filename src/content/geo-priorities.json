@@ -183,6 +183,34 @@
       "intent": "off-plan furnishing comparison",
       "aiVisibility": "unmeasured",
       "reason": "Editorial judgement: compares inventory and setup responsibilities for overseas buyers; no measured traffic claim."
+    },
+    {
+      "path": "/pricing",
+      "priority": "P2",
+      "intent": "brand verification",
+      "aiVisibility": "unmeasured",
+      "reason": "Direct verification of service information; editorial priority"
+    },
+    {
+      "path": "/about",
+      "priority": "P2",
+      "intent": "brand verification",
+      "aiVisibility": "unmeasured",
+      "reason": "Direct verification of service information; editorial priority"
+    },
+    {
+      "path": "/contact",
+      "priority": "P2",
+      "intent": "brand verification",
+      "aiVisibility": "unmeasured",
+      "reason": "Direct verification of service information; editorial priority"
+    },
+    {
+      "path": "/reviews",
+      "priority": "P2",
+      "intent": "brand verification",
+      "aiVisibility": "unmeasured",
+      "reason": "Direct verification of service information; editorial priority"
     }
   ]
 }
