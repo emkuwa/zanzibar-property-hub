@@ -12,6 +12,7 @@ import {
   Share2,
   X,
 } from "lucide-react";
+import { BUDGETS } from "@/lib/referral-contract";
 import ReferralForm from "@/components/referral/ReferralForm";
 import hero from "@/assets/zanziinvest-hero.webp";
 import "@/components/referral/referral.css";
@@ -35,7 +36,7 @@ const steps = [
   },
 ];
 
-function PaymentCalculator() {
+function PaymentCalculator({ onBudget }: { onBudget: (price: number) => void }) {
   const [price, setPrice] = useState(150000);
   const [deposit, setDeposit] = useState(30);
   const [months, setMonths] = useState(24);
@@ -56,7 +57,7 @@ function PaymentCalculator() {
           <h3>Illustrative monthly payment</h3><p className="budget-price">{money((price-upfront)/months)}</p>
           <p>Initial deposit: {money(upfront)}</p><p>Remaining balance: {money(price-upfront)}</p>
           <p>Excludes taxes, fees, interest and milestone payments. Confirm actual terms in writing.</p>
-          <a href="#enquiry" onClick={() => trackEnquiryEntry("budget")}>Request actual prices &amp; payment plans <ArrowRight size={18} aria-hidden="true" /></a>
+          <a href="#enquiry" onClick={() => { onBudget(price); trackEnquiryEntry("budget"); }}>Request actual prices &amp; payment plans <ArrowRight size={18} aria-hidden="true" /></a>
         </article>
       </div>
     </section>
@@ -119,6 +120,7 @@ export default function Index() {
       ? "enquiry"
       : "home",
   );
+  const [calculatorBudget, setCalculatorBudget] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   useEffect(() => {
@@ -233,7 +235,7 @@ export default function Index() {
               </div>
               <p className="budget-source">Source: Skylong developer brochure, reviewed 26 November 2026. Brochure examples are not live availability or a current quotation. Confirm unit price, taxes, fees, inclusions and handover directly with the developer.</p>
             </section>
-            <PaymentCalculator />
+            <PaymentCalculator onBudget={setCalculatorBudget} />
             <InvestorTrust />
             <section
               id="how-it-works"
@@ -301,6 +303,7 @@ export default function Index() {
               </>
             ) : null}
             <ReferralForm
+              initialBudget={calculatorBudget === null ? undefined : BUDGETS[calculatorBudget < 50000 ? 0 : calculatorBudget < 100000 ? 1 : calculatorBudget < 150000 ? 2 : calculatorBudget < 250000 ? 3 : calculatorBudget < 500000 ? 4 : 5]}
               onSubmitted={() => {
                 setSubmitted(true);
                 window.scrollTo(0, 0);
