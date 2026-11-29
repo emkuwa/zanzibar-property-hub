@@ -161,12 +161,12 @@ export default function Index() {
                 </h1>
                 <div className="gold-rule" aria-hidden="true" />
                 <p className="hero-description">
-                  Looking for an off-plan apartment or villa? Start with your budget and request current prices, payment plans and handover details from participating Zanzibar developers.
+                  Explore off-plan apartments and villas in Zanzibar, even if you live abroad. Tell us your budget to request current prices, deposit requirements, instalment plans and handover details from participating developers.
                 </p>
                 <a className="primary-button hero-button" href="#enquiry" onClick={() => trackEnquiryEntry("hero")}>
                   Request Prices &amp; Payment Plans <ArrowRight aria-hidden="true" />
                 </a>
-                <p className="hero-reassurance">Based in Zanzibar · Enquire from abroad · No purchase commitment</p>
+                <p className="hero-reassurance">Local Zanzibar team · Enquire from anywhere · No purchase commitment</p>
                 <a className="hero-email" href="mailto:info@zanzibaba.com" onClick={() => window.gtag?.("event", "enquiry_email_click", { placement: "hero" })}>Prefer email? Write to our Zanzibar team <Mail size={18} aria-hidden="true" /></a>
               </div>
             </section>
@@ -196,7 +196,7 @@ export default function Index() {
               aria-labelledby="how-heading"
             >
               <p className="eyebrow">From interest to an informed decision</p>
-              <h2 id="how-heading">What to request for your Zanzibar home.</h2>
+              <h2 id="how-heading">Compare your Zanzibar property options before you commit.</h2>
               <div className="steps-grid">
                 {steps.map(({ Icon, title, detail }) => (
                   <article key={title} className="step-card">
@@ -252,7 +252,7 @@ export default function Index() {
                   Zanzibar starting point.
                 </h1>
                 <div className="gold-rule" aria-hidden="true" />
-                <p className="form-intro">Tell us your budget and how to reach you. Ask for prices, payment terms and handover details. Still exploring? Choose “Not decided”.</p>
+                <p className="form-intro">Tell us your budget and how to reach you to request property options, current prices, payment terms and handover details. No purchase commitment. Still exploring? Choose “Not decided”.</p>
               </>
             ) : null}
             <ReferralForm
