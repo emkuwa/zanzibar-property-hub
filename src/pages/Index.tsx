@@ -1,7 +1,7 @@
-import { trackEnquiryEntry } from "@/lib/gtag";
+import { currentAiReferral, trackEnquiryEntry } from "@/lib/gtag";
 import { HOME_QUESTIONS as questions } from "@/content/business";
 import BrandFacts from "@/components/seo/BrandFacts";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -37,13 +37,38 @@ const steps = [
 ];
 
 function PaymentCalculator({ onBudget }: { onBudget: (price: number) => void }) {
+  const calculatorRef = useRef<HTMLElement>(null);
+  const viewed = useRef(false);
+  const started = useRef(false);
+  function trackCalculator(event: "calculator_view" | "calculator_start" | "calculator_enquiry_click") {
+    const engine = currentAiReferral();
+    window.gtag?.("event", event, { placement: "calculator", ...(engine ? { ai_referral_engine: engine } : {}) });
+  }
+  useEffect(() => {
+    const node = calculatorRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(entries => {
+      if (!viewed.current && entries.some(entry => entry.isIntersecting)) {
+        viewed.current = true;
+        trackCalculator("calculator_view");
+        observer.disconnect();
+      }
+    }, { threshold: 0.1 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  function startCalculator() {
+    if (started.current) return;
+    started.current = true;
+    trackCalculator("calculator_start");
+  }
   const [price, setPrice] = useState(150000);
   const [deposit, setDeposit] = useState(30);
   const [months, setMonths] = useState(24);
   const money = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(n);
   const upfront = price * deposit / 100;
   return (
-    <section id="calculator" className="budget-section landing-container" aria-labelledby="calculator-heading">
+    <section ref={calculatorRef} onChange={startCalculator} id="calculator" className="budget-section landing-container" aria-labelledby="calculator-heading">
       <p className="eyebrow">Plan your investment</p>
       <h2 id="calculator-heading">Zanzibar property payment plan calculator</h2>
       <p className="budget-intro">Estimate a deposit and equal monthly instalments for your own apartment or villa budget. These are illustrative assumptions, not developer offers.</p>
@@ -57,7 +82,7 @@ function PaymentCalculator({ onBudget }: { onBudget: (price: number) => void }) 
           <h3>Illustrative monthly payment</h3><p className="budget-price">{money((price-upfront)/months)}</p>
           <p>Initial deposit: {money(upfront)}</p><p>Remaining balance: {money(price-upfront)}</p>
           <p>Excludes taxes, fees, interest and milestone payments. Confirm actual terms in writing.</p>
-          <a href="#enquiry" onClick={() => { onBudget(price); trackEnquiryEntry("budget"); }}>Request actual prices &amp; payment plans <ArrowRight size={18} aria-hidden="true" /></a>
+          <a href="#enquiry" onClick={() => { onBudget(price); trackCalculator("calculator_enquiry_click"); trackEnquiryEntry("budget"); }}>Request actual prices &amp; payment plans <ArrowRight size={18} aria-hidden="true" /></a>
         </article>
       </div>
     </section>
