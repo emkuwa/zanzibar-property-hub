@@ -35,6 +35,49 @@ const steps = [
   },
 ];
 
+function PaymentCalculator() {
+  const [price, setPrice] = useState(150000);
+  const [deposit, setDeposit] = useState(30);
+  const [months, setMonths] = useState(24);
+  const money = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(n);
+  const upfront = price * deposit / 100;
+  return (
+    <section id="calculator" className="budget-section landing-container" aria-labelledby="calculator-heading">
+      <p className="eyebrow">Plan your investment</p>
+      <h2 id="calculator-heading">Zanzibar property payment plan calculator</h2>
+      <p className="budget-intro">Estimate a deposit and equal monthly instalments for your own apartment or villa budget. These are illustrative assumptions, not developer offers.</p>
+      <div className="budget-grid">
+        <article className="budget-card" style={{display:"grid",gap:"1rem"}}>
+          <label>Property budget (USD)<input type="number" min={0} max={100000000} step={1000} value={price} onChange={e => setPrice(Math.max(0, Math.min(100000000, Number(e.target.value) || 0)))} style={{display:"block",width:"100%",padding:"0.75rem",border:"1px solid currentColor",borderRadius:8,background:"transparent"}} /></label>
+          <label>Deposit: {deposit}%<input type="range" min={0} max={100} step={5} value={deposit} onChange={e => setDeposit(Number(e.target.value))} style={{display:"block",width:"100%"}} /></label>
+          <label>Payment period: {months} months<input type="range" min={6} max={60} step={6} value={months} onChange={e => setMonths(Number(e.target.value))} style={{display:"block",width:"100%"}} /></label>
+        </article>
+        <article className="budget-card" aria-live="polite">
+          <h3>Illustrative monthly payment</h3><p className="budget-price">{money((price-upfront)/months)}</p>
+          <p>Initial deposit: {money(upfront)}</p><p>Remaining balance: {money(price-upfront)}</p>
+          <p>Excludes taxes, fees, interest and milestone payments. Confirm actual terms in writing.</p>
+          <a href="#enquiry" onClick={() => trackEnquiryEntry("budget")}>Request actual prices &amp; payment plans <ArrowRight size={18} aria-hidden="true" /></a>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function InvestorTrust() {
+  return (
+    <section id="investor-trust" className="how-section landing-container" aria-labelledby="trust-heading">
+      <p className="eyebrow">Invest with informed decisions</p>
+      <h2 id="trust-heading">Your Zanzibar connection, wherever you live</h2>
+      <div className="steps-grid">
+        <article className="step-card"><div className="step-copy"><h3>Local company</h3><p>ZanziInvest is operated by Zanzibaba Company Limited in Zanzibar, Tanzania. Contact our team at <a href="mailto:info@zanzibaba.com">info@zanzibaba.com</a>.</p></div></article>
+        <article className="step-card"><div className="step-copy"><h3>Start remotely</h3><p>Request written prices, payment schedules, layouts and a video viewing before deciding whether to visit. <a href="/guides/buying-zanzibar-property-from-abroad">Read the overseas buyer guide.</a></p></div></article>
+        <article className="step-card"><div className="step-copy"><h3>Check before committing</h3><p>Arrange independent legal checks of title, approvals and contract terms. Confirm total costs and handover obligations. <a href="/guides/zanzibar-off-plan-handover-checklist">Read the handover checklist.</a></p></div></article>
+      </div>
+      <p className="budget-source">An enquiry takes no payment and reserves no property. Zanzibaba may receive a developer referral commission. No ownership, rental return or residency outcome is guaranteed.</p>
+    </section>
+  );
+}
+
 function PrivacyNotice() {
   return (
     <section
@@ -190,6 +233,8 @@ export default function Index() {
               </div>
               <p className="budget-source">Source: Skylong developer brochure, reviewed 26 November 2026. Brochure examples are not live availability or a current quotation. Confirm unit price, taxes, fees, inclusions and handover directly with the developer.</p>
             </section>
+            <PaymentCalculator />
+            <InvestorTrust />
             <section
               id="how-it-works"
               className="how-section landing-container"
