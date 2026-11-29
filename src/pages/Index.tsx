@@ -219,7 +219,7 @@ export default function Index() {
               <p className="eyebrow">Before you get started</p>
               <h2 id="faq-heading">Buying from abroad? Start here.</h2>
               <div className="faq-list">
-                {questions.slice(0, 3).map(([q, a]) => (
+                {questions.map(([q, a]) => (
                   <details key={q}>
                     <summary>
                       {q}
@@ -271,14 +271,14 @@ export default function Index() {
             <p className="eyebrow">Explore before you choose</p>
             <h2 id="guides-heading">Explore Zanzibar property guides</h2>
             <div className="seo-discovery-grid">
-              <a href="/guides/zanzibar-off-plan-property">Explore off-plan property →</a>
-              <a href="/guides/buying-zanzibar-property-from-abroad">Buying from abroad →</a>
+              <a href="/guides/zanzibar-off-plan-property">Off-plan property investment in Zanzibar →</a>
+              <a href="/guides/buying-zanzibar-property-from-abroad">Buying Zanzibar property from abroad →</a>
               <a href="/guides/zanzibar-managed-holiday-homes">Holiday homes &amp; rental management →</a>
               <a href="/guides/zanzibar-property-costs">
                 Plan your full buying budget →
               </a>
               <a href="/guides/zanzibar-property-payment-plans">
-                Compare payment plans →
+                Compare Zanzibar property payment plans →
               </a>
               <a href="/blog/paje-vs-fumba">Paje vs Fumba →</a>
             </div>
