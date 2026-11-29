@@ -10,11 +10,11 @@ declare const Deno: { env: { get(name: string): string | undefined } } | undefin
 // (or in Vercel / hosting environment settings) — never hardcode them here.
 const EDGE_URL =
   (typeof process !== "undefined" && process.env?.SUPABASE_EDGE_URL) ||
-  (typeof Deno !== "undefined" && (Deno as any).env?.get("SUPABASE_EDGE_URL")) ||
+  (typeof Deno !== "undefined" && Deno.env?.get("SUPABASE_EDGE_URL")) ||
   "";
 const ANON_KEY =
   (typeof process !== "undefined" && process.env?.SUPABASE_EDGE_ANON_KEY) ||
-  (typeof Deno !== "undefined" && (Deno as any).env?.get("SUPABASE_EDGE_ANON_KEY")) ||
+  (typeof Deno !== "undefined" && Deno.env?.get("SUPABASE_EDGE_ANON_KEY")) ||
   "";
 
 export async function registerThroughEdge(input: ReferralInput, ip: string, fetcher = fetch): Promise<Registration> {
