@@ -15,7 +15,8 @@ import {
 
 export default function ReferralForm({
   onSubmitted,
-}: { onSubmitted?: () => void } = {}) {
+  initialBudget,
+}: { onSubmitted?: () => void; initialBudget?: (typeof BUDGETS)[number] } = {}) {
   const [context] = useState(() => enquiryContext(typeof window === "undefined" ? "" : window.location.search));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -189,7 +190,7 @@ export default function ReferralForm({
         <div className="form-grid">
           <label>
             Budget in USD
-            <select name="budget" required defaultValue="">
+            <select name="budget" required defaultValue={initialBudget || ""}>
               <option value="" disabled>
                 Select your budget
               </option>
