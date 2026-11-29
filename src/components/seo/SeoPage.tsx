@@ -273,7 +273,7 @@ export default function SeoPage({ path }: { path: string }) {
             <a href="/areas">Area guides</a>
             <a href="/guides">Buying guides</a>
             <a href="/blog">Insights</a>
-            <a href="/#privacy">Privacy</a>
+            <a href="/pricing">Pricing</a> <a href="/about">About</a> <a href="/contact">Contact</a> <a href="/reviews">Reviews &amp; proof</a> <a href="/#privacy">Privacy</a>
           </nav>
           <a href={enquiryLinkFor(path)}>Get prices and payment plans →</a>
           <p>© 2026 Zanzibaba Company Limited · Zanzibar, Tanzania</p>
