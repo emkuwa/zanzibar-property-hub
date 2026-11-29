@@ -835,3 +835,20 @@
 .budget-card a { display:inline-flex; align-items:center; gap:8px; min-height:48px; margin-top:14px; color:#123e31; text-decoration:underline; text-underline-offset:4px; font-weight:600; }
 .budget-source { max-width:850px; font-size:15px; line-height:1.65; color:#294b3c; margin-top:22px; }
 @media(max-width:600px) { .budget-grid { grid-template-columns:1fr; } .budget-card { padding:22px; } .budget-source { font-size:16px; } }
+
+/* Prevent intrinsic form control widths from expanding the mobile grid. */
+.referral-landing .budget-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.referral-landing .budget-card, .referral-landing .budget-card label, .referral-landing .step-copy { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+#calculator .budget-card input { min-width:0; max-width:100%; font:inherit; color:inherit; }
+#calculator input[type="range"] { accent-color:var(--ink); margin:10px 0; }
+#calculator .budget-card a svg { flex-shrink:0; }
+@media(max-width:700px) {
+  .referral-landing .landing-container { width:calc(100% - 40px); min-width:0; max-width:calc(100% - 40px); }
+  .referral-landing .budget-grid, .referral-landing .steps-grid { grid-template-columns:minmax(0,1fr); }
+  #calculator .budget-card { grid-template-columns:minmax(0,1fr); padding:20px; }
+  #calculator .budget-card label { display:block; }
+  #calculator .budget-card input[type="number"] { font-size:18px; }
+  .referral-landing .budget-section { padding-block:28px; }
+  .referral-landing .budget-section h2 { font-size:clamp(25px,7vw,32px); overflow-wrap:break-word; }
+  .referral-landing .budget-intro, .referral-landing .budget-source { overflow-wrap:anywhere; }
+}
