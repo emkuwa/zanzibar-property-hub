@@ -1,5 +1,5 @@
 import { currentAiReferral, trackEnquiryEntry } from "@/lib/gtag";
-import { HOME_QUESTIONS as questions } from "@/content/business";
+import { HOME_QUESTIONS as questions, REVIEWED } from "@/content/business";
 import BrandFacts from "@/components/seo/BrandFacts";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -231,11 +231,12 @@ export default function Index() {
                 </h1>
                 <div className="gold-rule" aria-hidden="true" />
                 <p className="hero-description">
-                  Explore off-plan apartments and villas in Zanzibar, even if you live abroad. Tell us your budget to request current prices, deposit requirements, instalment plans and handover details from participating developers.
+                  ZanziInvest helps overseas buyers explore Zanzibar off-plan apartments and villas, with prices depending on the unit, inclusions and payment terms. Our local team helps you request written developer quotations and compare deposits, instalments and handover details remotely, without a purchase commitment.
                 </p>
                 <a className="primary-button hero-button" href="#enquiry" onClick={() => trackEnquiryEntry("hero")}>
                   Request Prices &amp; Payment Plans <ArrowRight aria-hidden="true" />
                 </a>
+                <p className="hero-reassurance">Last updated: <time dateTime={REVIEWED}>{REVIEWED}</time></p>
                 <p className="hero-reassurance">Local Zanzibar team · Enquire from anywhere · No purchase commitment</p>
                 <a className="hero-email" href="mailto:info@zanzibaba.com" onClick={() => window.gtag?.("event", "enquiry_email_click", { placement: "hero" })}>Prefer email? Write to our Zanzibar team <Mail size={18} aria-hidden="true" /></a>
               </div>
