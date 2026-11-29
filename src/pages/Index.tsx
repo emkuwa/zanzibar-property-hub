@@ -381,7 +381,7 @@ export default function Index() {
         </div>
         <div className="landing-container footer-bottom">
           <span>© {new Date().getFullYear()} Zanzibaba Company Limited</span>
-          <a href="#privacy">Privacy & contact preferences</a>
+          <a href="/pricing">Pricing</a> <a href="/about">About</a> <a href="/contact">Contact</a> <a href="/reviews">Reviews &amp; proof</a> <a href="#privacy">Privacy & contact preferences</a>
         </div>
       </footer>
     </div>
