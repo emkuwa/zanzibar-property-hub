@@ -50,3 +50,7 @@ Commit only intended source and generated tracked sitemap/config files; never co
 ## Measuring outcomes
 
 Publication and crawlability do not establish indexing, ranking or overseas leads. Use Search Console country/query/page data and GA4 guide-to-form conversions when available. Do not claim measured improvement without the corresponding data.
+
+## 30-day review and crawler access
+
+TODO: Every 30 days review priority pages for genuine changes to written prices, availability, FAQs and buying guidance. Change modified dates only after substantive verified edits; otherwise retain existing dates. Test live canonical URLs and complete HTML using search and AI crawler user agents; check Cloudflare/WAF and hosting bot filters for challenges or blocks. Robots permissions alone do not prove access.
