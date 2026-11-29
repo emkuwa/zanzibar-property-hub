@@ -97,7 +97,7 @@ export function pageSchema(path: string) {
       description: page.description,
       url: SITE_URL + path,
       datePublished: page.published,
-      dateModified: page.published,
+      dateModified: page.modified || page.published,
       author: { "@type": "Organization", name: "Zanzibaba Company Limited" },
       publisher: { "@id": org["@id"] },
       mainEntityOfPage: SITE_URL + path,
