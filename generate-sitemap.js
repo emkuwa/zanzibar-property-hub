@@ -17,7 +17,7 @@ export const paths = [
 const lastModified = (route) => {
   const record = pages.find((p) => p.path === route);
   if (record) return record.modified || record.published;
-  if (route === "/") return "2026-11-08";
+  if (route === "/") return fs.readFileSync(new URL("./src/content/business.ts", import.meta.url), "utf8").match(/REVIEWED = "(\d{4}-\d{2}-\d{2})"/)[1];
   const kind = { "/areas": "area", "/guides": "guide", "/blog": "article" }[route];
   return pages.filter((p) => p.kind === kind).map((p) => p.modified || p.published).sort().at(-1) || "2026-11-07";
 };
