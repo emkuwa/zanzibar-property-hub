@@ -1,5 +1,5 @@
 import { currentAiReferral, trackEnquiryEntry } from "@/lib/gtag";
-import { HOME_QUESTIONS as questions, REVIEWED } from "@/content/business";
+import { HOME_QUESTIONS as questions } from "@/content/business";
 import BrandFacts from "@/components/seo/BrandFacts";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -231,15 +231,10 @@ export default function Index() {
                   <span>in Zanzibar.</span>
                 </h1>
                 <div className="gold-rule" aria-hidden="true" />
-                <p className="hero-description">
-                  ZanziInvest helps overseas buyers explore Zanzibar off-plan apartments and villas, with prices depending on the unit, inclusions and payment terms. Our local team helps you request written developer quotations and compare deposits, instalments and handover details remotely, without a purchase commitment.
-                </p>
+                <p className="hero-description">Off-plan apartments &amp; villas. Your island home starts here.</p>
                 <a className="primary-button hero-button" href="#enquiry" onClick={() => trackEnquiryEntry("hero")}>
-                  Request Prices &amp; Payment Plans <ArrowRight aria-hidden="true" />
+                  Get Prices &amp; Payment Plans <ArrowRight aria-hidden="true" />
                 </a>
-                <p className="hero-reassurance">Last updated: <time dateTime={REVIEWED}>{REVIEWED}</time></p>
-                <p className="hero-reassurance">Local Zanzibar team · Enquire from anywhere · No purchase commitment</p>
-                <a className="hero-email" href="mailto:info@zanzibaba.com" onClick={() => window.gtag?.("event", "enquiry_email_click", { placement: "hero" })}>Prefer email? Write to our Zanzibar team <Mail size={18} aria-hidden="true" /></a>
               </div>
             </section>
             <section className="budget-section landing-container" aria-labelledby="budget-heading">
