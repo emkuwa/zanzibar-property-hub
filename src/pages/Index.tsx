@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { BUDGETS } from "@/lib/referral-contract";
 import ReferralForm from "@/components/referral/ReferralForm";
-import hero from "@/assets/zanziinvest-hero.webp";
+const hero = "/project-images/residences.webp";
 import "@/components/referral/referral.css";
 import "@/components/seo/seo.css";
 
@@ -219,11 +219,12 @@ export default function Index() {
               <img
                 className="landing-hero-image"
                 src={hero}
-                alt="Palm-lined white sand beach beside turquoise ocean"
+                alt="Artist’s impression of contemporary residences with landscaped gardens"
                 loading="eager"
-                width={1086}
-                height={1448}
+                width={1000}
+                height={1000}
               />
+              <span className="project-image-label">Artist’s impression</span>
               <div className="landing-container hero-content">
                 <h1 id="hero-title">
                   <span>Own a Piece of Paradise</span>
@@ -260,6 +261,17 @@ export default function Index() {
                 </article>
               </div>
               <p className="budget-source">Source: Skylong developer brochure, reviewed 26 November 2026. Brochure examples are not live availability or a current quotation. Confirm unit price, taxes, fees, inclusions and handover directly with the developer.</p>
+            </section>
+            <section className="project-gallery landing-container" aria-labelledby="project-gallery-title">
+              <p className="eyebrow">Picture your island life</p>
+              <h2 id="project-gallery-title">A glimpse of what’s possible.</h2>
+              <div className="project-gallery-grid">
+                <figure><img src="/project-images/residences.webp" alt="Artist’s impression of residences with curved balconies and tropical gardens" width="1000" height="1000" loading="lazy" /><figcaption>Contemporary residences · Artist’s impression</figcaption></figure>
+                <figure><img src="/project-images/rooftop.webp" alt="Project image showing a rooftop pool and terrace overlooking the coast" width="1080" height="1080" loading="lazy" /><figcaption>Rooftop living · Project imagery</figcaption></figure>
+              </div>
+              <figure className="project-overview"><img src="/project-images/coastal-overview.webp" alt="Artist’s impression of a coastal development with villas, apartment buildings and landscaped grounds" width="1600" height="900" loading="lazy" /><figcaption>Coastal development · Artist’s impression</figcaption></figure>
+              <p className="project-gallery-note">Images from different projects, for illustration. Designs, amenities and inclusions vary; confirm the details for your chosen property.</p>
+              <a className="primary-button" href="#enquiry" onClick={() => trackEnquiryEntry("project-gallery")}>Request Prices &amp; Payment Plans <ArrowRight aria-hidden="true" /></a>
             </section>
             <PaymentCalculator onBudget={setCalculatorBudget} />
             <InvestorTrust />

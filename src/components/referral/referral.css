@@ -852,3 +852,10 @@
   .referral-landing .budget-section h2 { font-size:clamp(25px,7vw,32px); overflow-wrap:break-word; }
   .referral-landing .budget-intro, .referral-landing .budget-source { overflow-wrap:anywhere; }
 }
+
+.project-image-label{position:absolute;right:20px;bottom:18px;background:#003c37e6;color:#fff;padding:7px 10px;border-radius:5px;font-size:14px;z-index:2}
+.landing-hero-image{object-position:center 45%}
+.project-gallery{padding-block:42px}.project-gallery h2{margin-bottom:24px}.project-gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.project-gallery figure{margin:0}.project-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}.project-gallery figcaption{font-size:16px;line-height:1.5;margin-top:10px;color:#294b3c}.project-gallery-note{font-size:16px;line-height:1.65;max-width:760px;margin-block:20px}.project-gallery .primary-button{margin-top:4px}
+@media(max-width:700px){.project-gallery-grid{grid-template-columns:1fr}.project-gallery{padding-block:30px}.project-gallery figcaption{font-size:16px}.project-gallery .primary-button{width:100%}.landing-hero-image{object-position:60% center}}
+
+.project-gallery .project-overview{margin-top:24px}.project-gallery .project-overview img{aspect-ratio:16/9}

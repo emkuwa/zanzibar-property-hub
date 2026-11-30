@@ -43,7 +43,7 @@ export function currentAiReferral(): string | undefined {
 }
 
 /** Counts enquiry entry clicks, not submissions; contains no contact data. */
-export function trackEnquiryEntry(placement: "hero" | "faq" | "budget") {
+export function trackEnquiryEntry(placement: "hero" | "faq" | "budget" | "project-gallery") {
   if (typeof window === "undefined") return;
   const engine = currentAiReferral();
   window.gtag?.("event", "enquiry_cta_click", {
