@@ -1048,10 +1048,10 @@
     "kind": "guide",
     "label": "Buying costs",
     "title": "Zanzibar property buying costs: build a complete acquisition checklist",
-    "description": "List the costs beyond a Zanzibar property headline price: transaction review, furnishing, services, management and maintenance. Request written estimates.",
-    "answer": "A Zanzibar property budget should separate the unit price, transaction-related costs, fit-out and ongoing ownership costs. Ask the relevant professional or developer to confirm each amount and who pays it. This guide is a cost checklist, not a tax quotation or a statement of standard fees.",
+    "description": "Compare Zanzibar property buying and ownership costs: service charges, maintenance reserves, rental management and unresolved expenses for buyers abroad.",
+    "answer": "For a Zanzibar apartment or villa, separate purchase and setup costs from recurring ownership expenses. Request the service-charge scope, maintenance responsibilities and any reserve arrangements in writing. This editorial checklist helps compare proposals; it confirms no actual fees, tax assessment or rental return.",
     "table": {
-      "caption": "Costs to request in writing",
+      "caption": "Costs to request in writing — editorial checklist",
       "headers": [
         "Category",
         "Examples to clarify"
@@ -1150,6 +1150,97 @@
         }
       },
       {
+        "heading": "Separate service charges from maintenance reserves",
+        "answer": "For a Zanzibar holiday home, request separate explanations of routine services, repairs and any money set aside for future replacements. Ask which items overlap and which remain payable separately.",
+        "evidence": {
+          "caption": "Ownership-cost review — editorial guidance",
+          "headers": [
+            "Cost line",
+            "Question to resolve"
+          ],
+          "rows": [
+            [
+              "Routine services",
+              "What work and shared facilities does the quoted charge cover?"
+            ],
+            [
+              "Repairs",
+              "Which repairs remain the owner’s responsibility?"
+            ],
+            [
+              "Reserve",
+              "What is the proposed purpose, contribution and reporting process?"
+            ],
+            [
+              "Exceptional expenditure",
+              "Who approves work outside the routine budget?"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Ask for a dated schedule showing the charging period, scope and exclusions. For each line, identify who issues the charge and which document explains it. Do not assume that a fee called maintenance includes every repair or future equipment replacement. If the proposal combines several items, request a breakdown rather than adding a second allowance for the same work.",
+          "Where a proposal mentions a reserve, ask what it is intended to cover, how contributions are determined and how spending is reported. Ask whether balances and planned work can be reviewed from abroad. These are questions for comparing documents, not a statement that a particular property has a reserve, that money is protected in a specific way or that a contribution will cover future expenditure."
+        ]
+      },
+      {
+        "heading": "Compare ownership costs during a stay and an empty period",
+        "answer": "Use the same personal-use and empty-period scenarios for each Zanzibar property proposal. Ask which charges continue, which depend on usage and what remains unresolved.",
+        "evidence": {
+          "caption": "Suggested comparison sheet — editorial checklist",
+          "headers": [
+            "Scenario",
+            "Written detail to request"
+          ],
+          "rows": [
+            [
+              "Your own stay",
+              "Housekeeping, utilities and any owner-use charges"
+            ],
+            [
+              "No guest or owner staying",
+              "Charges and care tasks that still apply"
+            ],
+            [
+              "Repair needed while abroad",
+              "Approval route, supporting quote and completion record"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Create one column for a personal visit, one for a rental period if relevant, and one for a period without occupants. Ask the provider to explain the treatment of each cost in those scenarios. Leave unquoted amounts marked unresolved rather than entering zero. This exercise introduces no assumptions about occupancy, rental income or the price of services.",
+          "For a hypothetical equipment fault while you are abroad, ask who reports it, who obtains a quotation and who can authorise work. Request a sample expense record with personal information removed, or a clearly labelled illustrative statement. Agree how you would receive invoices and a completion update. Keep that operational process separate from any promise about returns."
+        ]
+      },
+      {
+        "heading": "Use a consistent cost brief when requesting options",
+        "answer": "Give each proposal the same intended use and request costs over the same period. Compare confirmed figures separately from estimates and missing information before choosing a Zanzibar off-plan option.",
+        "evidence": {
+          "caption": "Your comparison record — editorial guidance",
+          "headers": [
+            "Field",
+            "What to record"
+          ],
+          "rows": [
+            [
+              "Basis",
+              "Currency, period and intended use"
+            ],
+            [
+              "Status",
+              "Confirmed quotation, estimate or unresolved"
+            ],
+            [
+              "Evidence",
+              "Document date, scope and exclusions"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Keep purchase instalments on the acquisition sheet and recurring charges on the ownership sheet. Mark when each proposed charge starts, including whether it is linked to handover, occupation or another event that needs clarification. Ask for an explanation of any future revision process. Do not infer a fixed cost from a single sample invoice.",
+          "Use Get Prices & Payment Plans to share your budget and intended use, then ask for the itemised ownership-cost schedule alongside a unit-specific quotation. A complete comparison can show what still needs professional review; it does not establish affordability or approve the transaction. Read the managed-holiday-home guide for owner-use questions and the payment-plan guide for instalment triggers."
+        ]
+      },
+      {
         "heading": "Can a generic fee list establish transaction charges?",
         "paragraphs": [
           "Use independent counsel and the relevant authorities to establish current requirements for the actual structure and property. Official procedure references are a starting point, not a substitute for an assessment of the proposed transaction. Request the seller’s documents before making a reservation decision."
@@ -1182,24 +1273,29 @@
       {
         "question": "Should rental management be in the purchase budget?",
         "answer": "Show it separately as an operating cost, then assess its effect on cash flow. Do not confuse gross rental income with income after all costs."
+      },
+      {
+        "question": "Does a service charge include a replacement reserve?",
+        "answer": "Ask for the scope and separate reserve arrangements, if any. Do not assume the terms are interchangeable or that either covers every future expense."
       }
     ],
     "related": [
       "/guides/zanzibar-property-payment-plans",
       "/blog/gross-vs-net-rental-yield",
       "/guides/zanzibar-apartments",
-      "/guides/zanzibar-furnished-vs-unfurnished"
+      "/guides/zanzibar-furnished-vs-unfurnished",
+      "/guides/zanzibar-managed-holiday-homes"
     ],
     "sources": [
       {
         "label": "Zanzibar eRegulations: investment procedures",
         "url": "https://zanzibar.eregulations.org/",
-        "scope": "Official procedure reference; confirm requirements for the specific transaction with independent counsel."
+        "scope": "Viewed 30 November 2026; site identifies itself as a static archive dated 8 September 2026. ZIPA administrative background only, not confirmation of current requirements; not a schedule of property fees, service charges, reserves or rental returns. All comparison tables and ownership-cost scenarios are ZanziInvest editorial guidance."
       }
     ],
     "published": "2026-11-07",
     "seoTitle": "Zanzibar property buying costs",
-    "modified": "2026-11-07"
+    "modified": "2026-11-30"
   },
   {
     "path": "/blog/paje-vs-fumba",
