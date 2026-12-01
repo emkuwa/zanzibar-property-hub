@@ -14,6 +14,7 @@ export const paths = [
   "/blog",
   ...pages.map((p) => p.path),
 ];
+fs.writeFileSync(new URL("./src/content/route-paths.json", import.meta.url), JSON.stringify(paths.filter(p => p !== "/"), null, 2) + "\n");
 const lastModified = (route) => {
   const record = pages.find((p) => p.path === route);
   if (record) return record.modified || record.published;

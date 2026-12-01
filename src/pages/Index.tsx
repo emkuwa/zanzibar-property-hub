@@ -219,6 +219,10 @@ export default function Index() {
               <img
                 className="landing-hero-image"
                 src={hero}
+                srcSet="/project-images/residences-640.webp 640w, /project-images/residences.webp 1000w"
+                sizes="(max-width: 700px) 100vw, 60vw"
+                {...{ fetchpriority: "high" }}
+                decoding="async"
                 alt="Artist’s impression of contemporary residences with landscaped gardens"
                 loading="eager"
                 width={1000}
@@ -261,11 +265,13 @@ export default function Index() {
               <p className="eyebrow">Picture your island life</p>
               <h2 id="project-gallery-title">A glimpse of what’s possible.</h2>
               <div className="project-gallery-grid">
-                <figure><img src="/project-images/residences.webp" alt="Artist’s impression of residences with curved balconies and tropical gardens" width="1000" height="1000" loading="lazy" /><figcaption>Contemporary residences · Artist’s impression</figcaption></figure>
-                <figure><img src="/project-images/rooftop.webp" alt="Project image showing a rooftop pool and terrace overlooking the coast" width="1080" height="1080" loading="lazy" /><figcaption>Rooftop living · Project imagery</figcaption></figure>
+                <figure><img src="/project-images/residences.webp" srcSet="/project-images/residences-640.webp 640w, /project-images/residences.webp 1000w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression of residences with curved balconies and tropical gardens" width="1000" height="1000" loading="lazy" decoding="async" /><figcaption>Contemporary residences · Artist’s impression</figcaption></figure>
+                <figure><img src="/project-images/rooftop.webp" srcSet="/project-images/rooftop-640.webp 640w, /project-images/rooftop.webp 1080w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Project image showing a rooftop pool and terrace overlooking the coast" width="1080" height="1080" loading="lazy" decoding="async" /><figcaption>Rooftop living · Project imagery</figcaption></figure>
+                <figure><img src="/project-images/ocean-pool.webp" srcSet="/project-images/ocean-pool-640.webp 640w, /project-images/ocean-pool.webp 1400w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression of an ocean-facing pool terrace with sun loungers and palm trees" width="1400" height="933" loading="lazy" decoding="async" /><figcaption>Ocean-facing pool terrace · Artist’s impression</figcaption></figure>
+                <figure><img src="/project-images/pool-sunset.webp" srcSet="/project-images/pool-sunset-640.webp 640w, /project-images/pool-sunset.webp 1400w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression of a pool terrace with palm trees at sunset" width="1400" height="933" loading="lazy" decoding="async" /><figcaption>Poolside evenings · Artist’s impression</figcaption></figure>
+                <figure><img src="/project-images/lounge.webp" srcSet="/project-images/lounge-640.webp 640w, /project-images/lounge.webp 1400w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression of a lounge interior with curved seating and sculptural ceiling details" width="1400" height="934" loading="lazy" decoding="async" /><figcaption>Lounge interiors · Artist’s impression</figcaption></figure>
+                <figure><img src="/project-images/coastal-overview.webp" srcSet="/project-images/coastal-overview-640.webp 640w, /project-images/coastal-overview.webp 1400w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression of a coastal development with villas, apartment buildings and landscaped grounds" width="1400" height="788" loading="lazy" decoding="async" /><figcaption>Coastal development · Artist’s impression</figcaption></figure>
               </div>
-              <figure className="project-overview"><img src="/project-images/ocean-pool.webp" alt="Artist’s impression of an ocean-facing pool terrace with sun loungers and palm trees" width="1467" height="978" loading="lazy" /><figcaption>Ocean-facing pool terrace · Artist’s impression</figcaption></figure>
-              <figure className="project-overview"><img src="/project-images/coastal-overview.webp" alt="Artist’s impression of a coastal development with villas, apartment buildings and landscaped grounds" width="1600" height="900" loading="lazy" /><figcaption>Coastal development · Artist’s impression</figcaption></figure>
               <p className="project-gallery-note">Images from different projects, for illustration. Designs, amenities and inclusions vary; confirm the details for your chosen property.</p>
               <a className="primary-button" href="#enquiry" onClick={() => trackEnquiryEntry("project-gallery")}>Request Prices &amp; Payment Plans <ArrowRight aria-hidden="true" /></a>
             </section>

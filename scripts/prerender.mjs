@@ -61,7 +61,7 @@ for (const route of PUBLIC_PATHS) {
   );
   if (route === "/") {
     const hero = html.match(/<img[^>]*class="landing-hero-image"[^>]*src="([^"]+)"/);
-    if (hero) html = html.replace("</head>", `<link rel="preload" as="image" href="${hero[1]}" fetchpriority="high" />\n</head>`);
+    if (hero) html = html.replace("</head>", `<link rel="preload" as="image" href="${hero[1]}" imagesrcset="/project-images/residences-640.webp 640w, /project-images/residences.webp 1000w" imagesizes="(max-width: 700px) 100vw, 60vw" fetchpriority="high" />\n</head>`);
   }
   const target = route === "/" ? "dist/index.html" : `dist${route}.html`;
   await fs.mkdir(path.dirname(target), { recursive: true });

@@ -12,8 +12,8 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 import NotFound from "./pages/NotFound";
-import SeoPage from "./components/seo/SeoPage";
-import { CONTENT_PAGES, HUBS } from "./content/seo";
+const SeoPage = lazy(() => import("./components/seo/SeoPage"));
+import routePaths from "./content/route-paths.json";
 import { gaPageView } from "@/lib/gtag";
 
 const queryClient = new QueryClient();
@@ -39,11 +39,11 @@ const App = () => (
           {/* Homepage */}
           <Route path="/" element={<Index />} />
 
-          {[...HUBS, ...CONTENT_PAGES].map((page) => (
+          {routePaths.map((path) => (
             <Route
-              key={page.path}
-              path={page.path}
-              element={<SeoPage path={page.path} />}
+              key={path}
+              path={path}
+              element={<Suspense fallback={<main className="container py-12" role="status">Loading guide…</main>}><SeoPage path={path} /></Suspense>}
             />
           ))}
           {/* Published resource routes are explicit; unknown paths remain 404. */}
