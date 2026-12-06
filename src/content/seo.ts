@@ -83,10 +83,11 @@ export function pageSchema(path: string) {
     { "@context": "https://schema.org", ...org },
   ];
   if (page) {
+    const isServicePage = ["/pricing", "/about", "/contact", "/reviews"].includes(path);
     result.push({
       "@context": "https://schema.org",
       "@type":
-        page.kind === "article"
+        isServicePage ? "WebPage" : page.kind === "article"
           ? "BlogPosting"
           : page.kind === "guide"
             ? "Article"
@@ -160,7 +161,7 @@ export function pageSchema(path: string) {
   const pageId = SITE_URL + path + "#webpage";
   const graph: Record<string, unknown>[] = [
     { ...org, legalName: BUSINESS.name, email: BUSINESS.email,
-      alternateName: BUSINESS.brand, knowsAbout: ["Zanzibar off-plan apartments", "Zanzibar villas", "International property buyers", "Property payment plans"] },
+      alternateName: BUSINESS.brand, logo: SITE_URL + "/android-chrome-512x512.png", knowsAbout: ["Zanzibar off-plan apartments", "Zanzibar villas", "International property buyers", "Property payment plans"] },
     { "@type": "WebSite", "@id": websiteId, url: SITE_URL + "/", name: BUSINESS.brand,
       publisher: { "@id": orgId }, inLanguage: "en" },
     { "@type": "Service", "@id": serviceId, name: "Zanzibar off-plan property guidance",

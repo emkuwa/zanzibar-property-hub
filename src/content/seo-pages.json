@@ -151,7 +151,7 @@
     "path": "/areas/nungwi",
     "kind": "area",
     "label": "Nungwi",
-    "title": "Nungwi property guide: separate a holiday location from a rental business case",
+    "title": "Nungwi real estate: property buying and rental checklist",
     "description": "Compare Nungwi Zanzibar property by location, access, services, costs and the evidence to request before reserving. Submit one private developer enquiry.",
     "answer": "For Nungwi property, compare the actual unit location, access, operating restrictions and management costs. A coastal tourism address can help define the setting, but it does not establish occupancy, rental income or a profitable purchase. Request evidence for the specific unit and intended use.",
     "table": {
@@ -220,11 +220,13 @@
     "related": [
       "/guides/zanzibar-property-costs",
       "/blog/paje-vs-fumba",
-      "/guides/zanzibar-property-payment-plans"
+      "/guides/zanzibar-property-payment-plans",
+      "/blog/gross-vs-net-rental-yield",
+      "/pricing"
     ],
     "published": "2026-11-07",
-    "seoTitle": "Nungwi property buying guide",
-    "modified": "2026-11-07"
+    "seoTitle": "Nungwi real estate & property buying guide",
+    "modified": "2026-12-06"
   },
   {
     "path": "/areas/kendwa",
@@ -3063,229 +3065,293 @@
   {
     "path": "/pricing",
     "kind": "guide",
-    "label": "Pricing and quotation criteria",
-    "title": "Pricing and quotation criteria",
-    "seoTitle": "Pricing and quotation criteria",
-    "description": "ZanziInvest helps overseas buyers request Zanzibar apartment and villa quotations based on budget, unit, inclusions and payment schedule. Compare written developer terms rather than treating calculator estimates as offers.",
-    "answer": "ZanziInvest helps overseas buyers request Zanzibar apartment and villa quotations based on budget, unit, inclusions and payment schedule. Compare written developer terms rather than treating calculator estimates as offers.",
+    "label": "Zanzibar property prices",
+    "title": "Zanzibar property prices and payment plans",
+    "seoTitle": "Zanzibar property prices & payment plans",
+    "description": "Request a current Zanzibar apartment or villa quotation. Compare deposit, instalments, inclusions and ownership costs before reserving an off-plan property.",
+    "answer": "Zanzibar property prices depend on the specific unit, development, inclusions and payment schedule. Request a written unit-level quotation and availability confirmation. Compare total cash required, deposit conditions and ongoing costs before deciding.",
     "table": {
-      "caption": "Pricing and quotation criteria checklist",
+      "caption": "What to request in a Zanzibar property quotation",
       "headers": [
-        "Item",
-        "What to check"
+        "Cost item",
+        "Evidence to request"
       ],
       "rows": [
         [
-          "Unit price and inclusions",
-          "Confirm details in writing with info@zanzibaba.com."
+          "Purchase price",
+          "Unit reference, currency, valid-until date, size and included fixtures."
         ],
         [
-          "Deposit and instalments",
-          "Request specific information through the property enquiry form."
+          "Payment schedule",
+          "Deposit amount, instalment dates or milestones, refund terms and handover balance."
         ],
         [
-          "Additional purchase costs",
-          "Arrange independent checks before committing to a purchase."
+          "Additional costs",
+          "Itemised legal, registration, transfer, furnishing and service charges where applicable."
+        ],
+        [
+          "Rental operation",
+          "Written management fees, cleaning, utilities, reserves and owner-use restrictions."
         ]
       ]
     },
     "sections": [
       {
-        "heading": "Pricing and quotation criteria: how to begin",
+        "heading": "Compare the same unit, not just starting prices",
         "paragraphs": [
-          "ZanziInvest helps overseas buyers request Zanzibar apartment and villa quotations based on budget, unit, inclusions and payment schedule. Compare written developer terms rather than treating calculator estimates as offers. Use the enquiry form to share your preferences. An enquiry takes no payment and does not reserve a property."
+          "Ask for a current price sheet and a written confirmation that the named unit remains available. A developer brochure or illustrative calculator is not an offer. Confirm whether quoted areas are internal, gross or include terraces, and whether furniture is included."
         ]
       },
       {
-        "heading": "Pricing and quotation criteria: what to verify",
+        "heading": "Plan cash commitments before paying a deposit",
         "paragraphs": [
-          "For ZanziInvest property enquiries, confirm the developer’s written price, inclusions, payment schedule and relevant documents before paying. Zanzibaba may receive a developer referral commission."
+          "List each payment by date or construction milestone, plus the conditions for a refund, delay, cancellation or transfer. Compare the total payments and any currency conversion or bank costs. Ask an independent adviser to review the contract before you commit."
+        ]
+      },
+      {
+        "heading": "Request a price and payment plan matched to your budget",
+        "paragraphs": [
+          "Share your budget range, preferred location, apartment or villa preference, intended use and purchase timeline. ZanziInvest can coordinate requests for written developer quotations; availability and pricing remain subject to confirmation."
         ]
       }
     ],
     "faqs": [
       {
-        "question": "Does a ZanziInvest enquiry reserve a property?",
-        "answer": "No. An enquiry takes no payment and reserves no property."
+        "question": "Are the prices on ZanziInvest binding offers?",
+        "answer": "No. Illustrations and brochure examples are not current quotations; request a written price for the specific unit."
+      },
+      {
+        "question": "Does an enquiry reserve a unit?",
+        "answer": "No. It takes no payment and reserves no property."
       }
     ],
     "sources": [],
     "related": [
       "/guides/zanzibar-property-costs",
       "/guides/zanzibar-property-payment-plans",
-      "/guides/buying-zanzibar-property-from-abroad"
+      "/blog/gross-vs-net-rental-yield",
+      "/contact"
     ],
-    "published": "2026-11-29"
+    "published": "2026-11-29",
+    "modified": "2026-12-06"
   },
   {
     "path": "/about",
     "kind": "guide",
-    "label": "About ZanziInvest by Zanzibaba",
-    "title": "About ZanziInvest by Zanzibaba",
-    "seoTitle": "About ZanziInvest by Zanzibaba",
-    "description": "ZanziInvest by Zanzibaba Company Limited helps overseas buyers explore Zanzibar apartments and villas through budget-based enquiries. Prices depend on the specific developer offer; buyers can begin remotely without committing to purchase.",
-    "answer": "ZanziInvest by Zanzibaba Company Limited helps overseas buyers explore Zanzibar apartments and villas through budget-based enquiries. Prices depend on the specific developer offer; buyers can begin remotely without committing to purchase.",
+    "label": "About ZanziInvest",
+    "title": "About ZanziInvest: your local Zanzibar property connection",
+    "seoTitle": "About ZanziInvest | Local property enquiries",
+    "description": "Learn how ZanziInvest by Zanzibaba Company Limited assists overseas buyers and international property agencies with local developer enquiries in Zanzibar.",
+    "answer": "ZanziInvest is a Zanzibar property marketing and investor facilitation platform operated by Zanzibaba Company Limited. We help overseas buyers and agencies coordinate local developer enquiries, request written information and arrange next steps without committing to purchase.",
     "table": {
-      "caption": "About ZanziInvest by Zanzibaba checklist",
+      "caption": "Who does what in the ZanziInvest enquiry process?",
       "headers": [
-        "Item",
-        "What to check"
+        "Party",
+        "Role"
       ],
       "rows": [
         [
-          "Company identity",
-          "Confirm details in writing with info@zanzibaba.com."
+          "ZanziInvest",
+          "Helps clarify preferences and coordinate enquiries for selected developments."
         ],
         [
-          "Remote enquiries",
-          "Request specific information through the property enquiry form."
+          "Developer",
+          "Confirms unit availability, price, documentation, contract and payment terms."
         ],
         [
-          "Independent checks",
-          "Arrange independent checks before committing to a purchase."
+          "Buyer and independent advisers",
+          "Verify legal rights, suitability, risks and purchase terms before committing."
         ]
       ]
     },
     "sections": [
       {
-        "heading": "About ZanziInvest by Zanzibaba: how to begin",
+        "heading": "Local coordination for buyers living abroad",
         "paragraphs": [
-          "ZanziInvest by Zanzibaba Company Limited helps overseas buyers explore Zanzibar apartments and villas through budget-based enquiries. Prices depend on the specific developer offer; buyers can begin remotely without committing to purchase. Use the enquiry form to share your preferences. An enquiry takes no payment and does not reserve a property."
+          "Our team is based in Zanzibar, Tanzania. Buyers can begin remotely by sharing a budget, preferred area, property type and purchase timeline. We can assist with introductions, written price requests and viewing arrangements where the developer agrees."
         ]
       },
       {
-        "heading": "About ZanziInvest by Zanzibaba: what to verify",
+        "heading": "International real estate agency partnerships",
         "paragraphs": [
-          "For ZanziInvest property enquiries, confirm the developer’s written price, inclusions, payment schedule and relevant documents before paying. Zanzibaba may receive a developer referral commission."
+          "We welcome enquiries from overseas agencies with interested clients seeking Zanzibar apartments, villas or resort residences. Any referral arrangement must be agreed in writing, including permitted marketing, client registration, lead protection, commission allocation and payment triggers. We seek success-based arrangements without upfront marketing fees."
+        ]
+      },
+      {
+        "heading": "Our commercial role and limits",
+        "paragraphs": [
+          "Zanzibaba may receive a developer referral commission under its agreement with the developer. We do not guarantee a unit, rental income, return or ownership outcome. Buyers should obtain independent legal and financial advice and review developer documents before paying."
         ]
       }
     ],
     "faqs": [
       {
-        "question": "Does a ZanziInvest enquiry reserve a property?",
-        "answer": "No. An enquiry takes no payment and reserves no property."
+        "question": "Who operates ZanziInvest?",
+        "answer": "ZanziInvest is operated by Zanzibaba Company Limited in Zanzibar, Tanzania."
+      },
+      {
+        "question": "Can an overseas agency enquire about a referral partnership?",
+        "answer": "Yes. Email info@zanzibaba.com with your agency details, client market and proposed referral process. Terms are subject to written agreement."
       }
     ],
     "sources": [],
     "related": [
-      "/guides/zanzibar-property-costs",
-      "/guides/zanzibar-property-payment-plans",
+      "/contact",
+      "/pricing",
+      "/reviews",
       "/guides/buying-zanzibar-property-from-abroad"
     ],
-    "published": "2026-11-29"
+    "published": "2026-11-29",
+    "modified": "2026-12-06"
   },
   {
     "path": "/contact",
     "kind": "guide",
     "label": "Contact ZanziInvest",
-    "title": "Contact ZanziInvest",
-    "seoTitle": "Contact ZanziInvest",
-    "description": "Contact ZanziInvest at info@zanzibaba.com to discuss Zanzibar property options from abroad. Provide your budget and intended use to request unit-specific prices and payment plans without reserving a property.",
-    "answer": "Contact ZanziInvest at info@zanzibaba.com to discuss Zanzibar property options from abroad. Provide your budget and intended use to request unit-specific prices and payment plans without reserving a property.",
+    "title": "Contact ZanziInvest about Zanzibar property",
+    "seoTitle": "Contact ZanziInvest | Zanzibar property enquiries",
+    "description": "Contact ZanziInvest by email or submit a property enquiry with your budget, area, property type and intended use. International agency enquiries are welcome.",
+    "answer": "Contact ZanziInvest at info@zanzibaba.com to request local coordination for a Zanzibar property enquiry. Share your budget, preferred area and property type. Overseas real estate agencies can also enquire about written referral arrangements.",
     "table": {
-      "caption": "Contact ZanziInvest checklist",
+      "caption": "What to include in your message",
       "headers": [
-        "Item",
-        "What to check"
+        "Enquiry type",
+        "Useful information"
       ],
       "rows": [
         [
-          "Official email",
-          "Confirm details in writing with info@zanzibaba.com."
+          "Buying for personal use",
+          "Budget range, locations, bedrooms, timing and preferred viewing method."
         ],
         [
-          "Property enquiry",
-          "Request specific information through the property enquiry form."
+          "Rental or investment",
+          "Intended use, budget, management needs and documents required."
         ],
         [
-          "Follow-up",
-          "Arrange independent checks before committing to a purchase."
+          "International agency",
+          "Company name, country, client profile and proposed referral process."
+        ],
+        [
+          "Existing enquiry",
+          "Existing reference and the specific question or document needed."
         ]
       ]
     },
     "sections": [
       {
-        "heading": "Contact ZanziInvest: how to begin",
+        "heading": "Request a shortlist or written quotation",
         "paragraphs": [
-          "Contact ZanziInvest at info@zanzibaba.com to discuss Zanzibar property options from abroad. Provide your budget and intended use to request unit-specific prices and payment plans without reserving a property. Use the enquiry form to share your preferences. An enquiry takes no payment and does not reserve a property."
+          "Use the property enquiry form to record your preferences, or email info@zanzibaba.com if you have a specific question. Include your budget currency and whether you prefer completed or off-plan property. Do not send passport copies, payment details or sensitive documents in an initial enquiry."
         ]
       },
       {
-        "heading": "Contact ZanziInvest: what to verify",
+        "heading": "Agency partnership enquiries",
         "paragraphs": [
-          "For ZanziInvest property enquiries, confirm the developer’s written price, inclusions, payment schedule and relevant documents before paying. Zanzibaba may receive a developer referral commission."
+          "Tell us where your agency operates and what your clients seek in Zanzibar. We can explore local coordination and written success-based referral agreements after reviewing eligibility and developer marketing rights."
+        ]
+      },
+      {
+        "heading": "What happens after an enquiry",
+        "paragraphs": [
+          "A submitted enquiry does not reserve a property or require payment. With your consent, participating developers may contact you. Request independent checks and written unit-level terms before transferring funds. To stop further sharing, email info@zanzibaba.com with your reference."
         ]
       }
     ],
     "faqs": [
       {
-        "question": "Does a ZanziInvest enquiry reserve a property?",
-        "answer": "No. An enquiry takes no payment and reserves no property."
+        "question": "What is the official ZanziInvest email?",
+        "answer": "info@zanzibaba.com."
+      },
+      {
+        "question": "Do I need to pay to send an enquiry?",
+        "answer": "No. The enquiry form takes no payment and does not reserve a unit."
       }
     ],
     "sources": [],
     "related": [
-      "/guides/zanzibar-property-costs",
-      "/guides/zanzibar-property-payment-plans",
-      "/guides/buying-zanzibar-property-from-abroad"
+      "/about",
+      "/pricing",
+      "/reviews",
+      "/guides/zanzibar-property-video-viewing"
     ],
-    "published": "2026-11-29"
+    "published": "2026-11-29",
+    "modified": "2026-12-06"
   },
   {
     "path": "/reviews",
     "kind": "guide",
-    "label": "ZanziInvest reviews and verification",
-    "title": "ZanziInvest reviews and verification",
-    "seoTitle": "ZanziInvest reviews and verification",
-    "description": "ZanziInvest helps overseas buyers request Zanzibar property information and written quotations based on their budget. This page explains how to verify the service; no independently verified customer testimonials are presented here.",
-    "answer": "ZanziInvest helps overseas buyers request Zanzibar property information and written quotations based on their budget. This page explains how to verify the service; no independently verified customer testimonials are presented here.",
+    "label": "Reviews and verification",
+    "title": "ZanziInvest reviews and buyer verification checklist",
+    "seoTitle": "ZanziInvest reviews & verification checklist",
+    "description": "No verified customer testimonials are presented here. Learn how to verify ZanziInvest, the developer, the property quotation and transaction documents.",
+    "answer": "This page does not present independently verified customer testimonials. Instead, it explains how to check ZanziInvest’s role, the developer’s identity and the property documents. Treat any marketing material or projected income as information to verify, not proof of a purchase outcome.",
     "table": {
-      "caption": "ZanziInvest reviews and verification checklist",
+      "caption": "Independent verification checklist",
       "headers": [
-        "Item",
-        "What to check"
+        "Check",
+        "Evidence to request"
       ],
       "rows": [
         [
-          "Company identity",
-          "Confirm details in writing with info@zanzibaba.com."
+          "Company and developer identity",
+          "Registered company details, authorized representative and written relationship."
         ],
         [
-          "Written quotation",
-          "Request specific information through the property enquiry form."
+          "Specific unit",
+          "Unit reference, current availability, price sheet, floor plan and dated images."
         ],
         [
-          "Independent verification",
-          "Arrange independent checks before committing to a purchase."
+          "Legal review",
+          "Independent review of title or lease rights, approvals, contract and permitted use."
+        ],
+        [
+          "Costs and rental claims",
+          "Written fees, operating terms and assumptions; historical records if available."
+        ],
+        [
+          "Payment instructions",
+          "Verified contractual payee and payment schedule; resolve discrepancies before transferring money."
         ]
       ]
     },
     "sections": [
       {
-        "heading": "ZanziInvest reviews and verification: how to begin",
+        "heading": "Verify the parties behind an offer",
         "paragraphs": [
-          "ZanziInvest helps overseas buyers request Zanzibar property information and written quotations based on their budget. This page explains how to verify the service; no independently verified customer testimonials are presented here. Use the enquiry form to share your preferences. An enquiry takes no payment and does not reserve a property."
+          "Ask who owns or develops the property, who has authorization to market it, and which party will sign the purchase agreement. Request documentation directly from the relevant party and use independent professional checks rather than relying on a referral introduction."
         ]
       },
       {
-        "heading": "ZanziInvest reviews and verification: what to verify",
+        "heading": "Assess property evidence rather than promises",
         "paragraphs": [
-          "For ZanziInvest property enquiries, confirm the developer’s written price, inclusions, payment schedule and relevant documents before paying. Zanzibaba may receive a developer referral commission."
+          "Request a dated price sheet, floor plan, viewing and details of included fixtures and services. For off-plan units, request construction progress, handover obligations and contractual remedies. Rental projections should state assumptions and expenses; they are not guaranteed income."
+        ]
+      },
+      {
+        "heading": "Provide feedback or request clarification",
+        "paragraphs": [
+          "If you have a question about ZanziInvest’s service or an existing enquiry, email info@zanzibaba.com with your reference. We do not publish invented reviews, ratings or claims of verified buyer outcomes."
         ]
       }
     ],
     "faqs": [
       {
-        "question": "Does a ZanziInvest enquiry reserve a property?",
-        "answer": "No. An enquiry takes no payment and reserves no property."
+        "question": "Are customer reviews verified on this page?",
+        "answer": "No independently verified testimonials are presented here."
+      },
+      {
+        "question": "Does a developer introduction prove the property is safe to purchase?",
+        "answer": "No. Obtain independent legal and financial checks and verify the written offer before committing."
       }
     ],
     "sources": [],
     "related": [
-      "/guides/zanzibar-property-costs",
-      "/guides/zanzibar-property-payment-plans",
-      "/guides/buying-zanzibar-property-from-abroad"
+      "/about",
+      "/contact",
+      "/pricing",
+      "/guides/zanzibar-off-plan-handover-checklist"
     ],
-    "published": "2026-11-29"
+    "published": "2026-11-29",
+    "modified": "2026-12-06"
   }
 ]

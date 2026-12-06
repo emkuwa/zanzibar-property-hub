@@ -149,6 +149,9 @@ export default function SeoPage({ path }: { path: string }) {
               </p>
               <p className="seo-answer">{page.answer}</p>
             </header>
+            {(path === "/about" || path === "/contact" || path === "/reviews") && (
+              <p>For property or agency partnership questions, email <a href="mailto:info@zanzibaba.com">info@zanzibaba.com</a>.</p>
+            )}
             <div className="seo-table-wrap">
               <table>
                 <caption>{page.table.caption}</caption>
