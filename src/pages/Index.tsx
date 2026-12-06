@@ -95,11 +95,11 @@ function InvestorTrust() {
       <p className="eyebrow">Invest with informed decisions</p>
       <h2 id="trust-heading">Your Zanzibar connection, wherever you live</h2>
       <div className="steps-grid">
-        <article className="step-card"><div className="step-copy"><h3>Local company</h3><p>ZanziInvest is operated by Zanzibaba Company Limited in Zanzibar, Tanzania. Contact our team at <a href="mailto:info@zanzibaba.com">info@zanzibaba.com</a>.</p></div></article>
+        <article className="step-card"><div className="step-copy"><h3>Local company</h3><p>ZanziInvest is operated by Zanzibaba Company Limited in Zanzibar, Tanzania. <a href="/about">Learn about ZanziInvest and agency partnerships.</a> Contact our team at <a href="mailto:info@zanzibaba.com">info@zanzibaba.com</a>.</p></div></article>
         <article className="step-card"><div className="step-copy"><h3>Start remotely</h3><p>Request written prices, payment schedules, layouts and a video viewing before deciding whether to visit. <a href="/guides/buying-zanzibar-property-from-abroad">Read the overseas buyer guide.</a></p></div></article>
-        <article className="step-card"><div className="step-copy"><h3>Check before committing</h3><p>Arrange independent legal checks of title, approvals and contract terms. Confirm total costs and handover obligations. <a href="/guides/zanzibar-off-plan-handover-checklist">Read the handover checklist.</a></p></div></article>
+        <article className="step-card"><div className="step-copy"><h3>Check before committing</h3><p>Arrange independent legal checks of title, approvals and contract terms. Confirm total costs and handover obligations. <a href="/guides/zanzibar-off-plan-handover-checklist">Read the handover checklist.</a> <a href="/reviews">See our buyer verification checklist.</a></p></div></article>
       </div>
-      <p className="budget-source">An enquiry takes no payment and reserves no property. Zanzibaba may receive a developer referral commission. No ownership, rental return or residency outcome is guaranteed.</p>
+      <p className="budget-source">An enquiry takes no payment and reserves no property. Zanzibaba may receive a developer referral commission. No ownership, rental return or residency outcome is guaranteed. <a href="/contact">Contact ZanziInvest about your enquiry.</a></p>
     </section>
   );
 }
@@ -369,6 +369,9 @@ export default function Index() {
                 Compare Zanzibar property payment plans →
               </a>
               <a href="/blog/paje-vs-fumba">Paje vs Fumba →</a>
+              <a href="/areas/nungwi">Nungwi real estate buying guide →</a>
+              <a href="/blog/gross-vs-net-rental-yield">Compare Zanzibar rental yield and running costs →</a>
+              <a href="/pricing">Zanzibar property prices &amp; payment plans →</a>
             </div>
             <p>
               <a href="/areas">All area guides</a>
