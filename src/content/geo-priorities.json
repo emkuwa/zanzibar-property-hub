@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-11-07",
+  "reviewed": "2026-12-07",
   "basis": "Inferred commercial intent; no route-level revenue or AI citation evidence is available. Reprioritise using enquiry_guide conversions and a fixed tracked-prompt panel.",
   "routes": [
     {
@@ -147,7 +147,7 @@
       "priority": "P1",
       "intent": "international off-plan buyer decision",
       "aiVisibility": "unmeasured",
-      "reason": "Distinct overseas buying question leading to prices and payment plans"
+      "reason": "Overseas buyer document comparison and research-visit decisions; editorial priority, not measured conversions."
     },
     {
       "path": "/guides/zanzibar-managed-holiday-homes",

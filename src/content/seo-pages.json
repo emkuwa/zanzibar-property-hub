@@ -2117,6 +2117,79 @@
           "Use the written payment schedule to decide when you would need funds available. If your bank or currency provider requires supporting documents, find out in advance what is needed. Verify payment instructions using an established contact channel, especially if bank details change during the conversation. Keep receipts and the related contract references together.",
           "If you choose to travel, plan the visit around the checks that cannot be resolved remotely: seeing the location, inspecting a unit where possible and meeting the appropriate advisers. Share your travel dates and priorities with ZanziInvest so the next conversation can focus on relevant options. You can begin the search without making a reservation or purchase commitment."
         ]
+      },
+      {
+        "heading": "Keep one document register from reservation to handover",
+        "answer": "Use a dated register to connect each quotation, plan and payment request to the same unit and document version. This is editorial organisation guidance, not confirmation that any project has passed checks.",
+        "evidence": {
+          "caption": "Suggested buyer document register — editorial guidance",
+          "headers": [
+            "Stage",
+            "Record to organise",
+            "Question to keep open"
+          ],
+          "rows": [
+            [
+              "Shortlist",
+              "Unit identifier, quotation date, floor plan revision and inclusions",
+              "Do all documents describe the same unit?"
+            ],
+            [
+              "Before commitment",
+              "Draft agreement, adviser questions and written clarifications",
+              "Which points still require independent review?"
+            ],
+            [
+              "During construction",
+              "Progress reports, payment notices and receipts",
+              "Which contractual stage does each record refer to?"
+            ],
+            [
+              "Handover",
+              "Inspection record, outstanding items and care instructions",
+              "Who follows up each unfinished item?"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Create one folder for each shortlisted unit rather than one folder for an entire destination. Give files descriptive names containing the unit reference, document type and date received. Keep the original attachment alongside any notes you make. A later file is not necessarily an agreed replacement: ask which revision applies and keep superseded versions in a separate archive. This prevents a revised floor plan from being silently compared with an earlier quotation.",
+          "Add a simple register with columns for issuer, date received, revision, purpose and outstanding question. Mark an item as received, awaiting clarification or reviewed by your chosen adviser. Those labels describe your recordkeeping; receiving a document does not establish its authenticity or legal effect. Ask the adviser what additional documents are needed for the proposed transaction and who should obtain them. Do not treat this suggested register as a complete legal checklist.",
+          "For payment notices, record the quoted agreement reference and the purpose of the payment beside the notice and receipt. Keep a separate note of how payment instructions were verified. If a notice refers to an unfamiliar unit, changed amount or different recipient, preserve the discrepancy and seek clarification through your established contacts and independent adviser before acting. This guide does not determine whether a payment is due or authorise changing an obligation."
+        ]
+      },
+      {
+        "heading": "Turn unresolved questions into a useful first research visit",
+        "answer": "Plan a Zanzibar research visit around questions that remain unanswered after remote review. Group site observations, document discussions and independent advice separately, then record what the visit resolved.",
+        "evidence": {
+          "caption": "Research-visit brief — editorial planning guidance",
+          "headers": [
+            "Unresolved issue",
+            "Visit task"
+          ],
+          "rows": [
+            [
+              "Actual surroundings",
+              "Walk the proposed access route and record observations at relevant times"
+            ],
+            [
+              "Unit versus illustration",
+              "Identify what is built, what is a sample and what is proposed"
+            ],
+            [
+              "Conflicting documents",
+              "Bring both versions and request a written explanation"
+            ],
+            [
+              "Post-handover care",
+              "Ask who would inspect, maintain and report on an unoccupied home"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Before booking appointments, write three decisions the visit should help you make. For example, decide whether the access route suits your intended stays, whether the shown layout matches the proposed unit, and which cost questions remain open. Send this brief ahead rather than relying on a general sightseeing tour. Ask whether the actual site or unit can be viewed and what restrictions apply; do not assume every advertised image represents something available to inspect.",
+          "After each visit, separate direct observations from explanations supplied by someone else. Date your notes and link them to the unit register. A pleasant viewing does not resolve an inconsistent specification or establish future rental income. Record what remains unanswered, who will respond and which adviser needs the answer. Keep the purchase decision open until the information you consider necessary has been reviewed.",
+          "Use Get Prices & Payment Plans to explain your apartment or villa budget, intended personal or rental use, preferred area and travel timing. Ask for written proposals that identify the unit and payment schedule so you can compare them using the same register. An enquiry helps start that discussion; it does not reserve a home or verify the documents for you."
+        ]
       }
     ],
     "faqs": [
@@ -2131,6 +2204,10 @@
       {
         "question": "Will I automatically qualify for residency?",
         "answer": "This guide makes no residency or immigration promise. Check your own circumstances and the current requirements with the relevant authority before including residency in your purchase decision."
+      },
+      {
+        "question": "Does receiving a document pack mean the property has been verified?",
+        "answer": "No. Track what was received and what remains unresolved, then ask an independent adviser which checks apply to your transaction. This editorial register is an organisational aid, not a verification certificate."
       }
     ],
     "related": [
@@ -2138,10 +2215,12 @@
       "/guides/zanzibar-property-costs",
       "/guides/zanzibar-managed-holiday-homes",
       "/guides/zanzibar-off-plan-floor-plan",
-      "/guides/zanzibar-property-video-viewing"
+      "/guides/zanzibar-property-video-viewing",
+      "/guides/zanzibar-property-payment-plans",
+      "/guides/zanzibar-off-plan-handover-checklist"
     ],
     "published": "2026-11-08",
-    "modified": "2026-11-08",
+    "modified": "2026-12-07",
     "sources": []
   },
   {
