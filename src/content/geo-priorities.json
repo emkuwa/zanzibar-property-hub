@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-07",
+  "reviewed": "2026-12-10",
   "basis": "Inferred commercial intent; no route-level revenue or AI citation evidence is available. Reprioritise using enquiry_guide conversions and a fixed tracked-prompt panel.",
   "routes": [
     {
@@ -168,7 +168,7 @@
       "priority": "P1",
       "intent": "off-plan layout comparison",
       "aiVisibility": "unmeasured",
-      "reason": "Editorial judgement: helps overseas buyers compare space before requesting prices; no search-volume evidence."
+      "reason": "Longer-stay apartment layout and inclusion comparison; editorial priority, not measured conversion evidence."
     },
     {
       "path": "/guides/zanzibar-property-video-viewing",

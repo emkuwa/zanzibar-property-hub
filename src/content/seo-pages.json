@@ -2787,6 +2787,73 @@
           "Use one row for each option and columns for room dimensions, outdoor space, storage and unresolved questions. Avoid ranking two options by their headline area when their measurement bases have not been explained. Record who answered each question and the date, keeping their response with the relevant drawing.",
           "Link the layout review to your wider budget and payment-plan comparison. Ask what the specification includes and which changes, if any, can be discussed; do not assume that a drawing can be altered or that a change is free. To begin comparing options, use Get Prices & Payment Plans and share your budget and intended use. Confirm unit-specific details before committing."
         ]
+      },
+      {
+        "heading": "Compare two layouts using the same longer-stay routine",
+        "answer": "Test each apartment layout against the same daily routine: sleeping, working, cooking, laundry and storing personal belongings. This is editorial comparison guidance, not evidence that a particular apartment meets these needs.",
+        "evidence": {
+          "caption": "Longer-stay layout worksheet — editorial guidance",
+          "headers": [
+            "Routine",
+            "Question for both plans",
+            "Useful follow-up"
+          ],
+          "rows": [
+            [
+              "Working while another person rests",
+              "Can the work area be used without entering the sleeping area?",
+              "Request dimensions and door positions"
+            ],
+            [
+              "Preparing meals",
+              "Where would food preparation, appliances and groceries fit?",
+              "Ask which appliances and cupboards are included"
+            ],
+            [
+              "Returning from the beach",
+              "Where would wet items and luggage go?",
+              "Identify storage and laundry arrangements"
+            ],
+            [
+              "Hosting visitors",
+              "Which route reaches the bathroom?",
+              "Trace the route on the actual unit plan"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Begin with the people who would actually stay in the apartment and the activities that may happen at the same time. Mark a proposed desk, dining place and luggage storage on a copy of each plan. Keep these annotations separate from the original drawing. Ask for dimensions where a proposed use depends on clearance rather than estimating from a furniture illustration. A pictured desk or cupboard does not establish that it is included in the sale.",
+          "Use the same routine for every option so a striking balcony does not crowd out practical questions about enclosed space. If one person works while another sleeps, trace the routes between the entrance, kitchen, bathroom and proposed workspace. Ask about doors and partitions where the drawing is unclear. A floor plan can help organise those questions; it does not by itself establish sound insulation, ventilation performance or reliable internet access. Confirm those matters separately."
+        ]
+      },
+      {
+        "heading": "Keep layout suitability separate from furnishing and rental assumptions",
+        "answer": "Record layout questions separately from what is included in the purchase and how the home might be managed. Request written clarification before treating a proposed use as confirmed.",
+        "evidence": {
+          "caption": "Separate three decisions before requesting a quotation",
+          "headers": [
+            "Decision",
+            "Record separately"
+          ],
+          "rows": [
+            [
+              "Space",
+              "Room dimensions, access routes and unresolved plan details"
+            ],
+            [
+              "Inclusions",
+              "Written inventory and specification for the quoted unit"
+            ],
+            [
+              "Use",
+              "Personal-stay needs and questions for the proposed manager"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "For an apartment used partly as a holiday home, ask where personal belongings could remain between visits and whether any proposed locked storage affects usable space. If the property may host guests, ask the proposed manager how cleaning supplies, linen and owner belongings would be handled. These are questions to resolve for the actual arrangement, not claims that storage, housekeeping or rental services are included.",
+          "End the comparison with a short list of confirmed details and open questions for each unit. Keep an unanswered dimension or missing inventory visible rather than scoring it as satisfactory. Use Get Prices & Payment Plans to describe your budget, expected length of stay and the layout features that matter most. Request the relevant unit plan and written inclusions with the quotation, then compare the same information across your shortlist."
+        ]
       }
     ],
     "faqs": [
@@ -2801,6 +2868,10 @@
       {
         "question": "Does this guide verify a project?",
         "answer": "No. It is editorial guidance for organising questions. It confirms no unit size, construction status, contractual entitlement or availability."
+      },
+      {
+        "question": "Does furniture drawn on a floor plan come with the apartment?",
+        "answer": "Do not infer inclusions from an illustration. Request the written inventory and specification for the quoted unit, including exclusions and optional items."
       }
     ],
     "sources": [],
@@ -2808,10 +2879,11 @@
       "/guides/zanzibar-off-plan-property",
       "/guides/buying-zanzibar-property-from-abroad",
       "/guides/zanzibar-off-plan-handover-checklist",
-      "/guides/zanzibar-property-video-viewing"
+      "/guides/zanzibar-property-video-viewing",
+      "/guides/zanzibar-furnished-vs-unfurnished"
     ],
     "published": "2026-11-12",
-    "modified": "2026-11-12"
+    "modified": "2026-12-10"
   },
   {
     "path": "/guides/zanzibar-property-video-viewing",
