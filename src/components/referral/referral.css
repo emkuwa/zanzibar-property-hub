@@ -859,3 +859,5 @@
 @media(max-width:700px){.project-gallery-grid{grid-template-columns:1fr}.project-gallery{padding-block:30px}.project-gallery figcaption{font-size:16px}.project-gallery .primary-button{width:100%}.landing-hero-image{object-position:60% center}}
 
 .project-gallery .project-overview{margin-top:24px}.project-gallery .project-overview img{aspect-ratio:16/9}
+
+.project-gallery-more{margin-top:24px}.project-gallery-more summary{cursor:pointer;color:#294b3c;font-weight:650;width:fit-content;padding-block:8px}.project-gallery-more[open] summary{margin-bottom:12px}
