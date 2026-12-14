@@ -2619,6 +2619,82 @@
           "Keep access codes and personal documents in a secure private channel, not a general photo album shared with multiple contacts. Record who can enter for a scheduled inspection or repair and how access is approved. Review these arrangements again when your personal-use plans or property-management arrangements change.",
           "Receiving keys does not answer every question about furnishing, cleaning or a planned rental operation. Ask what remains to be organised for your intended use. If you are still comparing purchases, share your budget and plans with ZanziInvest to get prices and payment plans, then use this checklist when discussing the handover arrangements for an option."
         ]
+      },
+      {
+        "heading": "Agree how unfinished items will be followed up from abroad",
+        "answer": "Keep each unfinished item open until the agreed follow-up has been recorded. This is editorial organisation guidance, not a statement about contractual acceptance, payment rights or a particular property.",
+        "evidence": {
+          "caption": "Suggested follow-up register — editorial guidance",
+          "headers": [
+            "Field",
+            "What to record"
+          ],
+          "rows": [
+            [
+              "Location",
+              "Room, fixture and numbered photograph"
+            ],
+            [
+              "Action",
+              "Requested work and written response"
+            ],
+            [
+              "Access",
+              "Who arranges entry and who supervises the visit"
+            ],
+            [
+              "Recheck",
+              "Who checks the result and what record is supplied"
+            ],
+            [
+              "Status",
+              "Open, awaiting clarification or rechecked, with date"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Give each observation a stable reference rather than starting a new list every time someone sends a photograph. For a hypothetical door that does not close properly, record which door, the observation and the requested follow-up. A photograph of a new handle would not by itself answer whether the door now closes. Ask the person carrying out your recheck to document the original issue and the result. This example describes a recordkeeping method, not a technical diagnosis.",
+          "Keep proposed completion dates separate from dates confirmed in writing. If you cannot attend, ask who can inspect on your behalf, what that inspection covers and what it costs. Preserve original reports beside later responses. Ask your independent adviser how outstanding work relates to the actual agreement before signing acceptance documents or making payment decisions. An editorial checklist cannot establish those consequences."
+        ]
+      },
+      {
+        "heading": "Compare a caretaker brief with a rental-management brief",
+        "answer": "Define who looks after the home between visits separately from who markets and manages guest stays. Ask for a written scope, reporting process and cost breakdown before assuming either service covers everything.",
+        "evidence": {
+          "caption": "Post-handover care comparison — questions, not verified service offers",
+          "headers": [
+            "Task",
+            "Question for a caretaker",
+            "Question for a rental manager"
+          ],
+          "rows": [
+            [
+              "Routine checks",
+              "How are visits recorded while the unit is empty?",
+              "Are checks performed between guest bookings?"
+            ],
+            [
+              "Repairs",
+              "Who reports a problem and requests approval?",
+              "Which repairs are included or charged separately?"
+            ],
+            [
+              "Access",
+              "Who holds keys and logs contractor entry?",
+              "How are guest and contractor access separated?"
+            ],
+            [
+              "Owner reporting",
+              "What dated report will I receive?",
+              "How are costs and owner stays shown?"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Write down the periods when the apartment or villa may be unoccupied and the information you want while abroad. Request a sample inspection report and ask how urgent problems are communicated across time zones. Discuss who may authorise work, how quotations are approved and how expenditure is documented. Leave any proposed spending limits for your own agreement; this guide supplies no standard fee, authority limit or guaranteed response time.",
+          "For guest use, ask the proposed operator to separate booking administration, cleaning, maintenance and periodic property checks in the written scope. Identify tasks that would remain your responsibility and ask what happens when the property has no bookings. Keep unanswered costs on the ownership budget instead of assuming a management percentage includes them. Compare the same tasks across proposals so different service labels do not hide missing work.",
+          "Use Get Prices & Payment Plans to describe whether you want an apartment or villa for personal stays, guest use or a combination, and mention that you live abroad. Ask which care arrangements can be discussed alongside the unit proposal. Compare those written arrangements with your handover follow-up record before deciding what additional independent support you need."
+        ]
       }
     ],
     "faqs": [
@@ -2633,6 +2709,10 @@
       {
         "question": "Does this checklist establish repair deadlines or warranty cover?",
         "answer": "No. It is an editorial planning aid. Confirm any obligations, deadlines and applicable cover from the documents for your purchase and independent professional advice."
+      },
+      {
+        "question": "Does a rental-management label include care while the home is empty?",
+        "answer": "Ask for the written scope, inspection frequency, reporting process and separate charges. Do not infer a complete care service from the label."
       }
     ],
     "sources": [
@@ -2645,10 +2725,11 @@
     "related": [
       "/guides/zanzibar-off-plan-property",
       "/guides/buying-zanzibar-property-from-abroad",
-      "/guides/zanzibar-managed-holiday-homes"
+      "/guides/zanzibar-managed-holiday-homes",
+      "/guides/zanzibar-property-costs"
     ],
     "published": "2026-11-09",
-    "modified": "2026-11-09"
+    "modified": "2026-12-14"
   },
   {
     "path": "/guides/zanzibar-off-plan-floor-plan",

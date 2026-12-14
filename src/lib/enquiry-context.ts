@@ -12,7 +12,7 @@ export const ENQUIRY_CONTEXTS: Record<string, EnquiryContext> = {
   "/guides/zanzibar-property-payment-plans": { label: "Payment plan comparison guide" },
   "/guides/zanzibar-property-video-viewing": { label: "Video viewing guide" },
   "/guides/zanzibar-off-plan-floor-plan": { label: "Off-plan floor plan and longer-stay layout guide" },
-  "/guides/zanzibar-off-plan-handover-checklist": { label: "Off-plan handover checklist" },
+  "/guides/zanzibar-off-plan-handover-checklist": { label: "Off-plan handover and care checklist" },
   "/guides/zanzibar-off-plan-property": { label: "Off-plan property guide" },
   "/guides/buying-zanzibar-property-from-abroad": { label: "Buying from abroad and document planning guide" },
   "/guides/zanzibar-managed-holiday-homes": { label: "Holiday-home owner use and management guide" },

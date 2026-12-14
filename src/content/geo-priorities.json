@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-10",
+  "reviewed": "2026-12-14",
   "basis": "Inferred commercial intent; no route-level revenue or AI citation evidence is available. Reprioritise using enquiry_guide conversions and a fixed tracked-prompt panel.",
   "routes": [
     {
@@ -161,7 +161,7 @@
       "priority": "P1",
       "intent": "overseas off-plan handover planning",
       "aiVisibility": "unmeasured",
-      "reason": "Distinct post-purchase planning checklist for buyers based abroad; editorial topic choice, not a measured search-volume claim"
+      "reason": "Overseas handover follow-up and post-handover care comparison; editorial selection, not measured conversions."
     },
     {
       "path": "/guides/zanzibar-off-plan-floor-plan",
