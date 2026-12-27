@@ -9,6 +9,7 @@ import {
   CONSENT_TEXT,
   CONSENT_VERSION,
   PROPERTY_TYPES,
+  PURPOSES,
   TIMELINES,
   referralSchema,
 } from "@/lib/referral-contract";
@@ -21,7 +22,6 @@ export default function ReferralForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [reference, setReference] = useState("");
-  const [awaitingPartners, setAwaitingPartners] = useState(false);
   const requestId = useRef<string>();
   const inFlight = useRef(false);
   const formStarted = useRef(false);
@@ -45,6 +45,7 @@ export default function ReferralForm({
       propertyType: form.get("propertyType"),
       area: form.get("area"),
       timeline: form.get("timeline"),
+      purpose: form.get("purpose") || undefined,
       consent: form.get("consent") === "on",
       consentVersion: CONSENT_VERSION,
       website: form.get("website") || "",
@@ -80,6 +81,10 @@ export default function ReferralForm({
         25_000,
       );
       const data = await response.json();
+      if (data.message === "Preview only: no enquiry was saved.") {
+        setError(data.message);
+        return;
+      }
       if (
         !response.ok ||
         data.success !== true ||
@@ -92,7 +97,7 @@ export default function ReferralForm({
             : "We could not save your preferences. Please try again.",
         );
       }
-      setAwaitingPartners(data.distributionStatus === "awaiting_partners");
+      if (data.distributionStatus !== "owner_review") throw new Error("Unexpected referral status.");
       setReference(data.reference);
       onSubmitted?.();
       // No names, email addresses, phone numbers or reference IDs go to analytics.
@@ -129,9 +134,7 @@ export default function ReferralForm({
           starts here.
         </h2>
         <p>
-          {awaitingPartners
-            ? "Your preferences are saved with Zanzibaba. Developer introductions are being prepared; your details have not been shared with a developer yet."
-            : "Your preferences are saved with Zanzibaba. Participating developers may contact you directly with their property options."}
+          Your preferences are saved with ZanziInvest for review. This submission has not automatically shared your details with any developer.
         </p>
         <div className="reference-box">
           <span>Your referral reference</span>
@@ -140,17 +143,14 @@ export default function ReferralForm({
         <div className="success-contact-note">
           <Info aria-hidden="true" />
           <span>
-            {awaitingPartners
-              ? "Your reference is saved with Zanzibaba."
-              : "You may hear from more than one developer."}
+            ZanziInvest will review your preferences first. We will request separate consent before introducing you to a selected developer.
           </span>
         </div>
         <a className="back-home-link" href="#home">
           Back to home
         </a>
         <p className="small-note">
-          Keep this reference and mention ZanziInvest when speaking with
-          developers. Sharing your preferences does not reserve a property or commit you to
+          Keep this reference for your conversation with our team. Submitting your preferences does not reserve a property or commit you to
           a purchase.
         </p>
       </div>
@@ -240,7 +240,7 @@ export default function ReferralForm({
         </p>
         <details className="optional-preferences" open={context?.propertyType || context?.area ? true : undefined}>
           <summary>Add property preferences (optional)</summary>
-          <p className="field-help">Not sure yet? Keep “Open to options”, “Any area” and “Exploring options”.</p>
+          <p className="field-help">Not sure yet? Keep the default options.</p>
           <div className="form-grid">
           <label>
             Property type
@@ -272,6 +272,12 @@ export default function ReferralForm({
               ))}
             </select>
           </label>
+          <label>
+            Purchase purpose
+            <select name="purpose" defaultValue="Mixed or undecided">
+              {PURPOSES.map((v) => <option key={v}>{v}</option>)}
+            </select>
+          </label>
           </div>
         </details>
         <div className="honeypot" aria-hidden="true">
@@ -290,7 +296,7 @@ export default function ReferralForm({
           <span>{CONSENT_TEXT}</span>
         </label>
         <p id="privacy-note" className="field-help">
-          Read <a href="#privacy">how your information is used</a>. We save your request first; developer introductions depend on partner availability. Submitting does not guarantee prices, a response, or a property reservation.
+          Read <a href="#privacy">how your information is used</a>. ZanziInvest reviews your request privately before any selected introduction. Submitting does not guarantee prices, a response, or a property reservation.
         </p>
         {error ? (
           <div className="form-error" role="alert">
@@ -306,7 +312,7 @@ export default function ReferralForm({
             </>
           ) : (
             <>
-              Request Prices &amp; Payment Plans <ArrowUpRight aria-hidden="true" />
+              Request My Property Shortlist <ArrowUpRight aria-hidden="true" />
             </>
           )}
         </button>

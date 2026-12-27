@@ -107,7 +107,7 @@ describe("server-side consent and saving", () => {
         JSON.stringify({
           reference: "ZI-TEST",
           lead_id: uuid,
-          deliveries: 3,
+          deliveries: 0,
           duplicate: false,
         }),
         { status: 200 },
@@ -119,11 +119,11 @@ describe("server-side consent and saving", () => {
     expect(res.body).toEqual({
       success: true,
       reference: "ZI-TEST",
-      distributionStatus: "queued",
+      distributionStatus: "owner_review",
     });
     const stored = JSON.parse(fetcher.mock.calls[0][1].body);
     expect(stored.p_payload.consentText).toContain(
-      "all participating partner developers",
+      "does not authorise sharing my details with a developer",
     );
     expect(stored.p_rate_key).not.toContain("192.0.2.1");
   });
@@ -156,91 +156,32 @@ describe("server-side consent and saving", () => {
 it("uses isolated edge storage when Vercel holds no database secret", async () => {
   const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({ reference: "ZI-EDGE", lead_id: uuid, deliveries: 0, duplicate: false }), { status: 201 }));
   const res = response();
-  await createReferralHandler({}, fetcher)(request(), res);
+  await createReferralHandler({ SUPABASE_EDGE_URL: "https://example.supabase.co/functions/v1/zanziinvest-referral", SUPABASE_EDGE_ANON_KEY: "test-anon" }, fetcher)(request(), res);
   expect(res.code).toBe(201);
-  expect(res.body).toMatchObject({ reference: "ZI-EDGE", distributionStatus: "awaiting_partners" });
+  expect(res.body).toMatchObject({ reference: "ZI-EDGE", distributionStatus: "owner_review" });
   expect(fetcher.mock.calls[0][0]).toContain("/functions/v1/zanziinvest-referral");
   expect(JSON.parse(fetcher.mock.calls[0][1].body).input.consent).toBe(true);
 });
 
-describe("all-partner delivery", () => {
-  const delivery = (id: string, recipient: string) => ({
-    id,
-    lease_token: uuid,
-    reference: "ZI-TEST",
-    recipient_email: recipient,
-    partner_name: "Approved developer",
-    payload: valid,
+describe("owner-only intake", () => {
+  it("does not dispatch any developer deliveries, even with sender credentials", async () => {
+    const fetcher = vi.fn();
+    expect(await dispatchReferrals({ ...env, RESEND_API_KEY: "test", REFERRAL_FROM_EMAIL: "sender@example.test" }, fetcher)).toEqual({ sent: 0, failed: 0, configured: false });
+    expect(fetcher).not.toHaveBeenCalled();
   });
-  it("uses separate messages and stable idempotency keys for every queued developer", async () => {
-    const calls: { url: string; init: RequestInit }[] = [];
-    const fetcher = vi.fn(async (url: string, init: RequestInit) => {
-      calls.push({ url, init });
-      if (url.includes("zi_claim_deliveries"))
-        return new Response(
-          JSON.stringify([
-            delivery("d1", "one@example.test"),
-            delivery("d2", "two@example.test"),
-          ]),
-        );
-      if (url.includes("resend.com"))
-        return new Response(JSON.stringify({ id: "provider-id" }));
-      return new Response(null, { status: 204 });
-    });
-    expect(
-      await dispatchReferrals(
-        {
-          ...env,
-          RESEND_API_KEY: "test",
-          REFERRAL_FROM_EMAIL: "sender@example.test",
-        },
-        fetcher as typeof fetch,
-      ),
-    ).toEqual({ sent: 2, failed: 0, configured: true });
-    const sends = calls.filter((c) => c.url.includes("resend.com"));
-    expect(sends).toHaveLength(2);
-    expect(sends.map((c) => JSON.parse(c.init.body as string).to)).toEqual([
-      ["one@example.test"],
-      ["two@example.test"],
-    ]);
-    expect(
-      sends.map(
-        (c) => (c.init.headers as Record<string, string>)["Idempotency-Key"],
-      ),
-    ).toEqual(["zi-referral/d1", "zi-referral/d2"]);
-    expect(JSON.parse(sends[0].init.body as string)).not.toHaveProperty("cc");
-    expect(JSON.parse(sends[0].init.body as string)).not.toHaveProperty("bcc");
+  it("rejects preview submissions before calling storage", async () => {
+    const fetcher = vi.fn();
+    const res = response();
+    await createReferralHandler({ ...env, VERCEL_ENV: "preview" }, fetcher)(request(), res);
+    expect(res.code).toBe(503);
+    expect(fetcher).not.toHaveBeenCalled();
   });
-  it("leaves unavailable provider credentials untouched and failed sends pending", async () => {
-    const missing = vi.fn();
-    expect((await dispatchReferrals(env, missing)).configured).toBe(false);
-    expect(missing).not.toHaveBeenCalled();
-    const calls: RequestInit[] = [];
-    const fetcher = vi.fn(async (url: string, init: RequestInit) => {
-      if (url.includes("zi_claim_deliveries"))
-        return new Response(
-          JSON.stringify([delivery("d1", "one@example.test")]),
-        );
-      if (url.includes("resend.com"))
-        return new Response(JSON.stringify({ error: "unavailable" }), {
-          status: 503,
-        });
-      calls.push(init);
-      return new Response(null, { status: 204 });
-    });
-    const result = await dispatchReferrals(
-      {
-        ...env,
-        RESEND_API_KEY: "test",
-        REFERRAL_FROM_EMAIL: "sender@example.test",
-      },
-      fetcher as typeof fetch,
-    );
-    expect(result.failed).toBe(1);
-    expect(JSON.parse(calls[0].body as string)).toMatchObject({
-      status: "pending",
-      error_code: "provider_503",
-    });
+  it("does not report success when storage returns an unexpected developer queue", async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({ reference: "ZI-TEST", lead_id: uuid, deliveries: 1, duplicate: false }), { status: 200 }));
+    const res = response();
+    await createReferralHandler(env, fetcher)(request(), res);
+    expect(res.code).toBe(503);
+    expect(fetcher.mock.calls.every(call => !String(call[0]).includes("zi_claim_deliveries"))).toBe(true);
   });
 });
 
@@ -272,7 +213,7 @@ describe("customer enquiry form", () => {
     window.gtag = gtag;
     try {
       const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({
-        success: true, reference: "ZI-SHORT", distributionStatus: "awaiting_partners",
+        success: true, reference: "ZI-SHORT", distributionStatus: "owner_review",
       }), { status: 201 }));
       vi.stubGlobal("fetch", fetcher);
       render(<ReferralForm />);
@@ -288,14 +229,14 @@ describe("customer enquiry form", () => {
       });
       expect(gtag.mock.calls.filter(args => args[1] === "generate_lead")).toHaveLength(1);
       expect(JSON.stringify(gtag.mock.calls)).not.toContain(valid.email);
-      expect(screen.getByText(/your details have not been shared with a developer yet/)).toBeInTheDocument();
+      expect(screen.getByText(/has not automatically shared your details with any developer/)).toBeInTheDocument();
     } finally { window.gtag = previous; }
   });
 
   it("requires an explicit unchecked consent and only shows confirmation after saving", async () => {
     vi.stubGlobal("crypto", { randomUUID: () => uuid });
     const fetcher = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ success: true, reference: "ZI-TEST" }), {
+      new Response(JSON.stringify({ success: true, reference: "ZI-TEST", distributionStatus: "owner_review" }), {
         status: 201,
       }),
     );
@@ -312,7 +253,7 @@ describe("customer enquiry form", () => {
       expect(screen.getByText("ZI-TEST")).toBeInTheDocument(),
     );
     expect(fetcher).toHaveBeenCalledTimes(1);
-    expect(screen.getByText(/more than one developer/)).toBeInTheDocument();
+    expect(screen.getByText(/separate consent before introducing you/)).toBeInTheDocument();
   });
   it("keeps a failed enquiry retryable and does not show false success", async () => {
     vi.stubGlobal("crypto", { randomUUID: () => uuid });

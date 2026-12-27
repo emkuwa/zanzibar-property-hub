@@ -11,6 +11,7 @@ Deno.serve(async (req: Request) => {
   if(!parsed.success)return reply(400,{success:false});
   const env={SUPABASE_URL:Deno.env.get("SUPABASE_URL"),SUPABASE_SERVICE_ROLE_KEY:Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),RESEND_API_KEY:Deno.env.get("RESEND_API_KEY"),REFERRAL_FROM_EMAIL:Deno.env.get("REFERRAL_FROM_EMAIL")};
   const result=await registerReferral(parsed.data,String(body.ip||"unknown").slice(0,100),env);
+  if (result.deliveries !== 0) return reply(503,{success:false});
   try { const notice = await dispatchOwnerNotifications(env); console.info("zi_owner_notification", notice); } catch { console.warn("zi_owner_notification_pending"); }
   return reply(result.duplicate?200:201,result);
  }catch(e){return reply(e instanceof StoreError?e.status:503,{success:false});}

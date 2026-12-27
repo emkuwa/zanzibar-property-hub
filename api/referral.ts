@@ -6,7 +6,6 @@ import {
   StoreError,
   type Env,
 } from "../server/referral-store.js";
-import { dispatchReferrals } from "../server/referral-dispatch.js";
 
 export type ApiRequest = {
   method?: string;
@@ -26,6 +25,9 @@ export function createReferralHandler(env: Env = process.env, fetcher = fetch) {
       res.setHeader("Allow", "POST");
       return res.status(405).json({ success: false });
     }
+    // Preview is display-only; never write test leads into production storage.
+    if (env.VERCEL_ENV === "preview")
+      return res.status(503).json({ success: false, message: "Preview only: no enquiry was saved." });
     const origins = new Set([
       "https://zanziinvest.com",
       "https://www.zanziinvest.com",
@@ -48,7 +50,7 @@ export function createReferralHandler(env: Env = process.env, fetcher = fetch) {
       if (!parsed.success)
         return res.status(400).json({
           success: false,
-          message: "Check the form fields and developer contact consent.",
+          message: "Check the form fields and ZanziInvest contact consent.",
         });
       const ip =
         header(req, "x-vercel-forwarded-for") ||
@@ -56,22 +58,16 @@ export function createReferralHandler(env: Env = process.env, fetcher = fetch) {
         "unknown";
       const registration = env.SUPABASE_SERVICE_ROLE_KEY
         ? await registerReferral(parsed.data, ip, env, fetcher)
-        : await registerThroughEdge(parsed.data, ip, fetcher);
+        : await registerThroughEdge(parsed.data, ip, fetcher, env);
       if (env.SUPABASE_SERVICE_ROLE_KEY) {
         try { await dispatchOwnerNotifications(env, fetcher); } catch { /* Saved lead stays valid. */ }
       }
-      // Registration atomically saves the lead, consent and one delivery per eligible developer.
-      // Network/provider failures leave deliveries pending; they never erase the saved lead.
-      try {
-        await dispatchReferrals(env, fetcher);
-      } catch {
-        /* The protected dispatcher retries the durable queue. */
-      }
+      // Fail closed if storage was not migrated to the owner-first contract.
+      if (registration.deliveries !== 0) throw new StoreError(503, "Owner-first referral storage is not ready.");
       return res.status(registration.duplicate ? 200 : 201).json({
         success: true,
         reference: registration.reference,
-        distributionStatus:
-          registration.deliveries > 0 ? "queued" : "awaiting_partners",
+        distributionStatus: "owner_review",
       });
     } catch (error) {
       if (error instanceof SyntaxError)

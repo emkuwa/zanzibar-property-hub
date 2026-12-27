@@ -65,17 +65,15 @@ begin
     select count(*) into v_count from public.zi_referral_deliveries where lead_id=v_lead.id;
     return jsonb_build_object('reference',v_lead.reference,'lead_id',v_lead.id,'deliveries',v_count,'duplicate',true);
   end if;
-  if p_payload->>'consent' is distinct from 'true' or p_payload->>'consentVersion' is distinct from 'developer-network-2026-11-07' or nullif(p_payload->>'consentText','') is null then raise exception 'consent_required'; end if;
+  if p_payload->>'consent' is distinct from 'true' or coalesce(p_payload->>'consentVersion','') not in ('developer-network-2026-11-07','zanziinvest-intake-2026-12-27') or nullif(p_payload->>'consentText','') is null then raise exception 'consent_required'; end if;
   delete from public.zi_referral_rate_limits where expires_at < now();
   insert into public.zi_referral_rate_limits(rate_key,requests) values(p_rate_key,1)
   on conflict(rate_key) do update set requests=public.zi_referral_rate_limits.requests+1 returning requests into v_requests;
   if v_requests>5 then raise exception 'rate_limited'; end if;
   insert into public.zi_referral_leads(request_id,fingerprint,payload,consent_version,consent_text)
   values(p_request_id,p_fingerprint,p_payload,p_payload->>'consentVersion',p_payload->>'consentText') returning * into v_lead;
-  insert into public.zi_referral_deliveries(lead_id,partner_id,recipient_email,partner_name)
-  select v_lead.id,id,email,name from public.zi_developer_partners
-  where active and agreement_confirmed_at is not null and nullif(trim(agreement_reference),'') is not null;
-  get diagnostics v_count = row_count;
+  -- Owner-only intake. Never create a developer delivery from initial consent.
+  v_count := 0;
   return jsonb_build_object('reference',v_lead.reference,'lead_id',v_lead.id,'deliveries',v_count,'duplicate',false);
 end $$;
 revoke all on function public.zi_register_referral(uuid,text,text,jsonb) from public,anon,authenticated;
@@ -83,29 +81,9 @@ grant execute on function public.zi_register_referral(uuid,text,text,jsonb) to s
 
 create or replace function public.zi_claim_deliveries(p_limit int default 20)
 returns jsonb language plpgsql security invoker set search_path = '' as $$
-declare v_rows jsonb;
 begin
-  -- Stop sharing if consent was withdrawn or the partner is no longer active.
-  update public.zi_referral_deliveries d set status='cancelled',lease_token=null,leased_at=null
-  from public.zi_referral_leads l,public.zi_developer_partners p
-  where d.lead_id=l.id and d.partner_id=p.id and d.status in ('pending','sending')
-    and (l.withdrawn_at is not null or not p.active);
-  -- Provider idempotency expires after 24h: uncertain older sends need review, never an automatic resend.
-  update public.zi_referral_deliveries set status='needs_review',lease_token=null,leased_at=null
-  where status in ('pending','sending') and (attempts>=5 or first_attempt_at < now()-interval '23 hours');
-  with candidates as (
-    select d.id from public.zi_referral_deliveries d
-    where (d.status='pending' and d.next_attempt_at<=now())
-       or (d.status='sending' and d.leased_at<now()-interval '5 minutes')
-    order by d.created_at for update skip locked limit greatest(1,least(p_limit,20))
-  ), claimed as (
-    update public.zi_referral_deliveries d set status='sending',lease_token=gen_random_uuid(),leased_at=now(),
-      attempts=attempts+1,first_attempt_at=coalesce(first_attempt_at,now())
-    from candidates c where d.id=c.id returning d.*
-  ) select coalesce(jsonb_agg(jsonb_build_object('id',d.id,'lease_token',d.lease_token,
-    'reference',l.reference,'recipient_email',d.recipient_email,'partner_name',d.partner_name,'payload',l.payload)),'[]'::jsonb)
-    into v_rows from claimed d join public.zi_referral_leads l on l.id=d.lead_id;
-  return v_rows;
+  -- Manual individual consent and review are required; no automated claims.
+  return '[]'::jsonb;
 end $$;
 revoke all on function public.zi_claim_deliveries(int) from public,anon,authenticated;
 grant execute on function public.zi_claim_deliveries(int) to service_role;

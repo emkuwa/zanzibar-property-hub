@@ -861,3 +861,12 @@
 .project-gallery .project-overview{margin-top:24px}.project-gallery .project-overview img{aspect-ratio:16/9}
 
 .project-gallery-more{margin-top:24px}.project-gallery-more summary{cursor:pointer;color:#294b3c;font-weight:650;width:fit-content;padding-block:8px}.project-gallery-more[open] summary{margin-bottom:12px}
+
+/* Owner-first landing: no project-specific renders until approved for public use. */
+.landing-hero { min-height: 0; background: linear-gradient(135deg, #003c37 0%, #145e53 70%, #347064 100%); }
+.landing-hero::after { background: none; }
+.hero-content { padding-block: clamp(46px, 7vw, 96px); }
+.landing-hero h1 { max-width: 780px; }
+.hero-description { max-width: 650px; }
+.hero-reassurance { background: transparent; padding: 0; max-width: 540px; }
+.hero-email { color: #fffaf0; display: flex; width: fit-content; }
