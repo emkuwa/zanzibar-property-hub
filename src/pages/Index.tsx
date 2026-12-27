@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import { BUDGETS } from "@/lib/referral-contract";
 import ReferralForm from "@/components/referral/ReferralForm";
-const hero = "/project-images/residences.webp";
 import "@/components/referral/referral.css";
 import "@/components/seo/seo.css";
 
@@ -27,12 +26,12 @@ const steps = [
   {
     Icon: Share2,
     title: "Ask for the numbers that matter",
-    detail: "Request current prices, deposit requirements, instalment dates, expected handover and included features from participating developers.",
+    detail: "ZanziInvest reviews your preferences and requests current prices, payment terms, handover dates and inclusions for suitable options.",
   },
   {
     Icon: Mail,
     title: "Choose your next step",
-    detail: "Compare the information, ask for a video viewing and arrange independent checks before deciding. Your enquiry does not commit you to buy.",
+    detail: "Review your shortlist. We identify the relevant developer and ask your permission before sharing your contact details. Arrange independent checks before deciding.",
   },
 ];
 
@@ -117,15 +116,13 @@ function PrivacyNotice() {
       <p>
         ZanziInvest is operated by Zanzibaba Company Limited, Zanzibar. We
         collect your name, email, WhatsApp number and property preferences to
-        record your preferences and share your details with participating partner developers. We
+        assess your preferences and contact you about suitable options. We
         record your consent text and version, submission time and referral
         reference. Campaign identifiers may be recorded when you arrive through
         a campaign link.
       </p>
       <p>
-        Selecting the consent checkbox authorises sharing with all participating
-        developers for property follow-up. Several developers may contact you by
-        WhatsApp, phone or email. This is not a payment authorisation. Do not
+        Selecting the consent checkbox authorises contact from ZanziInvest only. We will request separate permission before sharing your details with a selected developer. This is not a payment authorisation. Do not
         submit banking information, identity documents or other sensitive
         documents through this form.
       </p>
@@ -183,7 +180,7 @@ export default function Index() {
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
             <a href="#home">Home</a>
-            <a href="#enquiry">Request Prices &amp; Payment Plans</a>
+            <a href="#enquiry">Request Private Shortlist</a>
             <a href="/guides">Guides</a>
             <a href="#privacy">Privacy</a>
           </nav>
@@ -206,7 +203,7 @@ export default function Index() {
             onClick={() => setMenuOpen(false)}
           >
             <a href="#home">Home</a>
-            <a href="#enquiry">Request Prices &amp; Payment Plans</a>
+            <a href="#enquiry">Request Private Shortlist</a>
             <a href="/guides">Property guides</a>
             <a href="#privacy">Privacy & contact</a>
           </nav>
@@ -216,77 +213,35 @@ export default function Index() {
         {screen === "home" ? (
           <>
             <section className="landing-hero" aria-labelledby="hero-title">
-              <img
-                className="landing-hero-image"
-                src={hero}
-                srcSet="/project-images/residences-640.webp 640w, /project-images/residences.webp 1000w"
-                sizes="(max-width: 700px) 100vw, 60vw"
-                {...{ fetchpriority: "high" }}
-                decoding="async"
-                alt="Artist’s impression of contemporary residences with landscaped gardens"
-                loading="eager"
-                width={1000}
-                height={1000}
-              />
-              <span className="project-image-label">Artist’s impression</span>
               <div className="landing-container hero-content">
                 <h1 id="hero-title">
-                  <span>Own a Piece of Paradise</span>
-                  <span>in Zanzibar.</span>
+                  <span>Find your Zanzibar</span>
+                  <span>apartment or villa.</span>
                 </h1>
                 <div className="gold-rule" aria-hidden="true" />
-                <p className="hero-description">Off-plan apartments &amp; villas. Your island home starts here.</p>
+                <p className="hero-description">Get a private property shortlist matched to your budget, preferred location and investment goals.</p>
                 <a className="primary-button hero-button" href="#enquiry" onClick={() => trackEnquiryEntry("hero")}>
-                  Get Prices &amp; Payment Plans <ArrowRight aria-hidden="true" />
+                  Request My Property Shortlist <ArrowRight aria-hidden="true" />
                 </a>
+                <p className="hero-reassurance">One enquiry. ZanziInvest reviews your preferences first. No purchase commitment.</p>
+                <a className="hero-email" href="https://wa.me/255716002790?text=Hello%20ZanziInvest%2C%20I%20would%20like%20a%20private%20property%20shortlist." onClick={() => window.gtag?.("event", "enquiry_whatsapp_click", { placement: "hero" })}>Chat on WhatsApp <ArrowRight size={18} aria-hidden="true" /></a>
               </div>
             </section>
             <section className="budget-section landing-container" aria-labelledby="budget-heading">
-              <p className="eyebrow">A starting point for your budget</p>
-              <h2 id="budget-heading">What could your Zanzibar home cost?</h2>
-              <p className="budget-intro">These developer brochure examples help you frame an enquiry. Request a current quote for your preferred unit and payment plan.</p>
+              <h2 id="budget-heading">What would you like to buy?</h2>
+              <p className="budget-intro">Compare suitable options privately. We confirm the current asking price, availability and payment plan before you decide.</p>
               <div className="budget-grid">
                 <article className="budget-card">
-                  <h3>Serviced apartment</h3>
-                  <p className="budget-price">From USD 88,333</p>
-                  <p>Brochure example: 33 m² net area. Managed operation or self-use options are described in the developer material.</p>
-                  <a href="#enquiry" onClick={() => trackEnquiryEntry("budget")}>Ask for apartment prices <ArrowRight size={18} aria-hidden="true" /></a>
+                  <h3>Apartments &amp; duplexes</h3>
+                  <p>Compare layouts, location, owner-use rules and rental management where available.</p>
+                  <a href="#enquiry" onClick={() => trackEnquiryEntry("budget")}>Request apartment options <ArrowRight size={18} aria-hidden="true" /></a>
                 </article>
                 <article className="budget-card">
-                  <h3>Semi-detached villa</h3>
-                  <p className="budget-price">From USD 385,800</p>
-                  <p>Brochure example: 55 m² gross area and 97 m² garden area. Ask for the selected villa’s layout, inclusions and payment terms.</p>
-                  <a href="#enquiry" onClick={() => trackEnquiryEntry("budget")}>Ask for villa prices <ArrowRight size={18} aria-hidden="true" /></a>
+                  <h3>Villas &amp; other properties</h3>
+                  <p>Explore personal-use, investment and commercial property requirements. Confirm project-specific inclusions in writing.</p>
+                  <a href="#enquiry" onClick={() => trackEnquiryEntry("budget")}>Request property options <ArrowRight size={18} aria-hidden="true" /></a>
                 </article>
               </div>
-              <p className="budget-source">Source: Skylong developer brochure, reviewed 26 November 2026. Brochure examples are not live availability or a current quotation. Confirm unit price, taxes, fees, inclusions and handover directly with the developer.</p>
-            </section>
-            <section className="project-gallery landing-container" aria-labelledby="project-gallery-title">
-              <p className="eyebrow">Picture your island life</p>
-              <h2 id="project-gallery-title">A glimpse of what’s possible.</h2>
-              <div className="project-gallery-grid" aria-label="Paje villa design inspiration">
-                <figure><img src="/project-images/paje-pool-villa.webp" srcSet="/project-images/paje-pool-villa-640.webp 640w, /project-images/paje-pool-villa.webp 1200w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression: a pitched-roof villa with a glass facade and pool framed by palms" width="1200" height="900" loading="lazy" decoding="async" /><figcaption>Tropical pool villa · Artist’s impression</figcaption></figure>
-                <figure><img src="/project-images/paje-garden-villas.webp" srcSet="/project-images/paje-garden-villas-640.webp 640w, /project-images/paje-garden-villas.webp 1200w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression: two-storey villas on a palm-lined street" width="1200" height="900" loading="lazy" decoding="async" /><figcaption>Garden villas · Artist’s impression</figcaption></figure>
-                <figure><img src="/project-images/paje-courtyard-villa.webp" srcSet="/project-images/paje-courtyard-villa-640.webp 640w, /project-images/paje-courtyard-villa.webp 1200w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression: a contemporary courtyard villa with a private pool" width="1200" height="900" loading="lazy" decoding="async" /><figcaption>Contemporary courtyard villa · Artist’s impression</figcaption></figure>
-                <figure><img src="/project-images/paje-villa-interior.webp" srcSet="/project-images/paje-villa-interior-640.webp 640w, /project-images/paje-villa-interior.webp 1200w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression: an open-plan living and dining space with a mezzanine" width="1200" height="900" loading="lazy" decoding="async" /><figcaption>Open-plan villa interior · Artist’s impression</figcaption></figure>
-              </div>
-              <p className="project-gallery-note">Design renders from a Paje off-plan villa brochure. Finishes and layouts may change. These images do not confirm current prices or unit availability.</p>
-              <a className="primary-button" href="#enquiry" onClick={() => trackEnquiryEntry("project-gallery")}>Request Prices &amp; Payment Plans <ArrowRight aria-hidden="true" /></a>
-              <details className="project-gallery-more">
-                <summary>See more property styles</summary>
-                <div className="project-gallery-grid">
-                  <figure><img src="/project-images/villa-interior.webp" srcSet="/project-images/villa-interior-640.webp 640w, /project-images/villa-interior.webp 1200w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Double-height living area with warm contemporary interiors" width="1200" height="675" loading="lazy" decoding="async" /><figcaption>Contemporary interiors · Project imagery</figcaption></figure>
-                  <figure><img src="/project-images/private-pool-deck.webp" srcSet="/project-images/private-pool-deck-640.webp 640w, /project-images/private-pool-deck.webp 1200w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Overhead view of a villa pool deck with timber loungers" width="1200" height="675" loading="lazy" decoding="async" /><figcaption>Private pool deck · Project imagery</figcaption></figure>
-                  <figure><img src="/project-images/resort-courtyard.webp" srcSet="/project-images/resort-courtyard-640.webp 640w, /project-images/resort-courtyard.webp 1200w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Aerial view of a landscaped resort pool courtyard" width="1200" height="675" loading="lazy" decoding="async" /><figcaption>Resort-style courtyard · Project imagery</figcaption></figure>
-                  <figure><img src="/project-images/residences.webp" srcSet="/project-images/residences-640.webp 640w, /project-images/residences.webp 1000w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression of residences with curved balconies and tropical gardens" width="1000" height="1000" loading="lazy" decoding="async" /><figcaption>Contemporary residences · Artist’s impression</figcaption></figure>
-                  <figure><img src="/project-images/rooftop.webp" srcSet="/project-images/rooftop-640.webp 640w, /project-images/rooftop.webp 1080w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Project image showing a rooftop pool and terrace overlooking the coast" width="1080" height="1080" loading="lazy" decoding="async" /><figcaption>Rooftop living · Project imagery</figcaption></figure>
-                  <figure><img src="/project-images/ocean-pool.webp" srcSet="/project-images/ocean-pool-640.webp 640w, /project-images/ocean-pool.webp 1400w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression of an ocean-facing pool terrace with sun loungers and palm trees" width="1400" height="933" loading="lazy" decoding="async" /><figcaption>Ocean-facing pool terrace · Artist’s impression</figcaption></figure>
-                  <figure><img src="/project-images/pool-sunset.webp" srcSet="/project-images/pool-sunset-640.webp 640w, /project-images/pool-sunset.webp 1400w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression of a pool terrace with palm trees at sunset" width="1400" height="933" loading="lazy" decoding="async" /><figcaption>Poolside evenings · Artist’s impression</figcaption></figure>
-                  <figure><img src="/project-images/lounge.webp" srcSet="/project-images/lounge-640.webp 640w, /project-images/lounge.webp 1400w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression of a lounge interior with curved seating and sculptural ceiling details" width="1400" height="934" loading="lazy" decoding="async" /><figcaption>Lounge interiors · Artist’s impression</figcaption></figure>
-                  <figure><img src="/project-images/coastal-overview.webp" srcSet="/project-images/coastal-overview-640.webp 640w, /project-images/coastal-overview.webp 1400w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 45vw, 540px" alt="Artist’s impression of a coastal development with villas, apartment buildings and landscaped grounds" width="1400" height="788" loading="lazy" decoding="async" /><figcaption>Coastal development · Artist’s impression</figcaption></figure>
-                </div>
-                <p className="project-gallery-note">Images from different projects, for illustration. Designs, amenities and inclusions vary; confirm the details for your chosen property.</p>
-              </details>
             </section>
             <PaymentCalculator onBudget={setCalculatorBudget} />
             <InvestorTrust />
@@ -330,7 +285,7 @@ export default function Index() {
                 ))}
               </div>
               <a className="primary-button closing-button" href="#enquiry" onClick={() => trackEnquiryEntry("faq")}>
-                Request Prices &amp; Payment Plans <ArrowRight aria-hidden="true" />
+                Request Private Shortlist <ArrowRight aria-hidden="true" />
               </a>
             </section>
           </>
@@ -352,7 +307,7 @@ export default function Index() {
                   Zanzibar starting point.
                 </h1>
                 <div className="gold-rule" aria-hidden="true" />
-                <p className="form-intro">Tell us your budget and how to reach you to request property options, current prices, payment terms and handover details. No purchase commitment. Still exploring? Choose “Not decided”.</p>
+                <p className="form-intro">Tell ZanziInvest your budget and how to reach you. We review your enquiry privately and confirm prices, payment terms and handover details before you decide. No purchase commitment. Still exploring? Choose “Not decided”.</p>
               </>
             ) : null}
             <ReferralForm

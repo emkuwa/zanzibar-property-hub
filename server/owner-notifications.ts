@@ -8,8 +8,8 @@ export function ownerMessage(n: Notice) {
     subject: `New ZanziInvest lead — ${n.reference}`,
     text: `New ZanziInvest property request\nReference: ${n.reference}\nSubmitted: ${n.created_at}\n\n` +
       `Name: ${p.fullName}\nEmail: ${p.email}\nWhatsApp: ${p.whatsapp}\nChat: https://wa.me/${p.whatsapp.replace(/\D/g, "")}\n\n` +
-      `Budget: ${p.budget}\nProperty: ${p.propertyType}\nArea: ${p.area}\nPurchase timeline: ${p.timeline}\n\n` +
-      `This lead has been saved. Developer delivery is tracked separately.`,
+      `Budget: ${p.budget}\nProperty: ${p.propertyType}\nArea: ${p.area}\nPurchase timeline: ${p.timeline}\nPurpose: ${p.purpose || "Not specified"}\n\n` +
+      `This lead has been saved for ZanziInvest review. Do not share the buyer's details with a developer without separate consent for that recipient.`,
     reply_to: p.email,
   };
 }

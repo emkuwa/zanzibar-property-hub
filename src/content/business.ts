@@ -13,7 +13,7 @@ export const HOME_QUESTIONS = [
   ],
   [
     "Who may contact me about property options?",
-    "With your consent, ZanziInvest may share your preferences and contact details with all participating partner developers. Several developers may contact you directly by WhatsApp, phone or email. A saved reference does not confirm that your details have been shared.",
+    "ZanziInvest contacts you first to assess suitable options. Your initial enquiry does not consent to developer contact. We ask for separate permission before sharing your details with a selected developer.",
   ],
   [
     "How does Zanzibaba earn from this service?",
@@ -21,8 +21,8 @@ export const HOME_QUESTIONS = [
   ],
   [
     "Can I stop further contact?",
-    "Ask each developer to stop contacting you, and email info@zanzibaba.com to request an end to further sharing by Zanzibaba. Include your referral reference if you have it.",
+    "Email info@zanzibaba.com to stop contact or withdraw permission for a selected introduction. If you have already been introduced, you may also ask that developer to stop contact. Include your referral reference if you have it.",
   ],
 ];
-export const REVIEWED = "2026-11-29";
+export const REVIEWED = "2026-12-27";
 export const BUSINESS = { name: "Zanzibaba Company Limited", brand: "ZanziInvest by Zanzibaba", email: "info@zanzibaba.com", area: "Zanzibar, Tanzania" };

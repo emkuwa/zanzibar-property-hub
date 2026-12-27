@@ -1,4 +1,4 @@
-import { ROBOTS_TXT } from "../server/seo-robots";
+import { ROBOTS_TXT } from "../server/seo-robots.js";
 export default function handler(
   _req: unknown,
   res: {

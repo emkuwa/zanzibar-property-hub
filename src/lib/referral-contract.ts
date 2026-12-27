@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-export const CONSENT_VERSION = "developer-network-2026-11-07";
+export const CONSENT_VERSION = "zanziinvest-intake-2026-12-27";
 export const CONSENT_TEXT =
-  "I agree that ZanziInvest by Zanzibaba may share my enquiry and contact details with all participating partner developers, who may contact me directly by WhatsApp, phone or email about property opportunities. I understand that several developers may contact me.";
+  "I agree that ZanziInvest by Zanzibaba may use my enquiry and contact details to assess my preferences and contact me about suitable property options. This does not authorise sharing my details with a developer. ZanziInvest will ask for separate consent before any selected developer introduction.";
 export const BUDGETS = [
   "Under $50,000",
   "$50,000–$100,000",
@@ -14,10 +14,18 @@ export const BUDGETS = [
 ] as const;
 export const PROPERTY_TYPES = [
   "Apartment",
+  "Duplex apartment",
   "Villa",
+  "Commercial",
   "Land",
   "Hotel / resort",
   "Open to options",
+] as const;
+export const PURPOSES = [
+  "Personal use / holiday home",
+  "Rental income",
+  "Long-term appreciation",
+  "Mixed or undecided",
 ] as const;
 export const TIMELINES = [
   "Within 3 months",
@@ -58,9 +66,10 @@ export const referralSchema = z
     propertyType: z.enum(PROPERTY_TYPES),
     area: z.enum(AREAS),
     timeline: z.enum(TIMELINES),
+    purpose: z.enum(PURPOSES).optional(),
     consent: z.literal(true, {
       errorMap: () => ({
-        message: "Please agree to developer contact before submitting.",
+        message: "Please agree to contact from ZanziInvest before submitting.",
       }),
     }),
     consentVersion: z.literal(CONSENT_VERSION),

@@ -5,6 +5,7 @@ import type { ApiRequest, ApiResponse } from "./referral.js";
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   res.setHeader("Cache-Control", "no-store");
+  if (process.env.VERCEL_ENV === "preview") return res.status(503).json({ success: false });
   if (req.method !== "POST" && req.method !== "GET")
     return res.status(405).json({ success: false });
   const expected = process.env.CRON_SECRET;

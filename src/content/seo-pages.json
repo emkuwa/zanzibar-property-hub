@@ -54,7 +54,7 @@
       },
       {
         "question": "Can I request Paje options without choosing a project?",
-        "answer": "Yes. Select Paje / Jambiani in the enquiry form and describe your budget and timeline. The enquiry is shared with the participating developer network after consent."
+        "answer": "Yes. Select Paje / Jambiani in the enquiry form and describe your budget and timeline. ZanziInvest reviews the enquiry privately and requests separate consent before any selected developer introduction."
       }
     ],
     "sources": [
@@ -283,7 +283,7 @@
       },
       {
         "question": "Are prices shown in this area guide?",
-        "answer": "No. Current pricing and availability are supplied directly by participating developers after an enquiry; the guide does not promise a particular unit or budget match."
+        "answer": "No. ZanziInvest coordinates requests for current pricing and availability from suitable developers after private review; the guide does not promise a particular unit or budget match."
       }
     ],
     "sources": [
@@ -565,7 +565,7 @@
     "faqs": [
       {
         "question": "Are apartment prices published here?",
-        "answer": "No. Developers confirm current unit pricing, inclusions and availability directly after the consented enquiry."
+        "answer": "No. ZanziInvest coordinates written confirmation of current unit pricing, inclusions and availability for suitable options."
       },
       {
         "question": "Can I compare apartments in different areas?",
@@ -1003,7 +1003,7 @@
       {
         "heading": "Does this budget guide confirm stock below $150,000?",
         "paragraphs": [
-          "Choose the appropriate budget band in the form and state your purchase timeline. Each participating developer decides whether its current inventory fits. Request an updated written quotation, availability and unit specification. Do not treat this page, its title or an old advertisement as a promise of stock below your budget."
+          "Choose the appropriate budget band in the form and state your purchase timeline. ZanziInvest reviews your preferences and requests current inventory confirmation for suitable options. Request an updated written quotation, availability and unit specification. Do not treat this page, its title or an old advertisement as a promise of stock below your budget."
         ],
         "answer": "This guide does not confirm property stock below $150,000. A developer must provide a current unit-specific offer that fits your budget.",
         "evidence": {
@@ -3485,7 +3485,7 @@
       {
         "heading": "What happens after an enquiry",
         "paragraphs": [
-          "A submitted enquiry does not reserve a property or require payment. With your consent, participating developers may contact you. Request independent checks and written unit-level terms before transferring funds. To stop further sharing, email info@zanzibaba.com with your reference."
+          "A submitted enquiry does not reserve a property or require payment. ZanziInvest contacts you first. A selected developer may contact you only after you give separate permission. Request independent checks and written unit-level terms before transferring funds. To stop further sharing, email info@zanzibaba.com with your reference."
         ]
       }
     ],
