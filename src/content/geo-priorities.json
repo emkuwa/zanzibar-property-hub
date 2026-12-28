@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-14",
+  "reviewed": "2026-12-28",
   "basis": "Inferred commercial intent; no route-level revenue or AI citation evidence is available. Reprioritise using enquiry_guide conversions and a fixed tracked-prompt panel.",
   "routes": [
     {
@@ -46,10 +46,10 @@
     },
     {
       "path": "/areas/nungwi",
-      "priority": "P2",
-      "intent": "local evaluation",
+      "priority": "P1",
+      "intent": "commercial decision / Nungwi beachfront enquiry",
       "aiVisibility": "unmeasured",
-      "reason": "Supports a distinct local shortlist or parent-child navigation"
+      "reason": "Upgraded 28 December 2026 to P1 owner-first Nungwi beachfront apartments & villas funnel (Track A); editorial priority without fabricated yield claims."
     },
     {
       "path": "/areas/kendwa",
@@ -211,6 +211,27 @@
       "intent": "brand verification",
       "aiVisibility": "unmeasured",
       "reason": "Direct verification of service information; editorial priority"
+    },
+    {
+      "path": "/guides/nungwi-beachfront-serviced-apartments",
+      "priority": "P1",
+      "intent": "commercial decision / Nungwi serviced apartment enquiry",
+      "aiVisibility": "unmeasured",
+      "reason": "Added 28 December 2026 (Track A) for international buyers comparing Nungwi beachfront serviced apartments, milestone payments and 45%/60%/75% occupancy stress tests."
+    },
+    {
+      "path": "/guides/nungwi-luxury-resort-villas",
+      "priority": "P1",
+      "intent": "commercial decision / Nungwi luxury villa enquiry",
+      "aiVisibility": "unmeasured",
+      "reason": "Added 28 December 2026 (Track A) for buyers evaluating Nungwi beachfront and sea-view resort villas, area definitions, payment stages and management contracts."
+    },
+    {
+      "path": "/guides/zanzibar-zipa-leasehold-and-residency",
+      "priority": "P1",
+      "intent": "foreign buyer legal & closing-cost verification",
+      "aiVisibility": "unmeasured",
+      "reason": "Added 28 December 2026 (Track A) to address high-intent ZIPA residency, head-lease vs buyer sublease tenure and closing-cost verification queries."
     }
   ]
 }

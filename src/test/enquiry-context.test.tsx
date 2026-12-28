@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { enquiryContext, enquiryLinkFor } from "../lib/enquiry-context";
+import { enquiryContext, enquiryLinkFor, whatsappLinkFor } from "../lib/enquiry-context";
 import ReferralForm from "../components/referral/ReferralForm";
 
 afterEach(() => { cleanup(); window.history.replaceState({}, "", "/"); });
@@ -22,8 +22,27 @@ describe("guide-to-enquiry context", () => {
   it("maps specific guides without choosing for a comparison or an ambiguous budget", () => {
     expect(enquiryContext("?from=%2Fguides%2Fzanzibar-apartments")?.propertyType).toBe("Apartment");
     expect(enquiryContext("?from=%2Fareas%2Fpaje")?.area).toBe("Paje / Jambiani");
+    expect(enquiryContext("?from=%2Fguides%2Fnungwi-beachfront-serviced-apartments")).toMatchObject({
+      area: "Nungwi / Kendwa",
+      propertyType: "Apartment",
+    });
+    expect(enquiryContext("?from=%2Fguides%2Fnungwi-luxury-resort-villas")).toMatchObject({
+      area: "Nungwi / Kendwa",
+      propertyType: "Villa",
+    });
+    expect(enquiryContext("?from=%2Fguides%2Fzanzibar-zipa-leasehold-and-residency")?.propertyType).toBeUndefined();
     expect(enquiryLinkFor("/blog/apartment-vs-villa")).toBe("/#enquiry");
     expect(enquiryLinkFor("/guides/zanzibar-property-under-150000")).toBe("/#enquiry");
+  });
+  it("builds context-aware WhatsApp qualification links without exposing private developer names", () => {
+    const aptUrl = whatsappLinkFor("/guides/nungwi-beachfront-serviced-apartments");
+    expect(aptUrl).toContain("https://wa.me/255716002790?text=");
+    expect(decodeURIComponent(aptUrl)).toContain("Nungwi / Kendwa");
+    expect(decodeURIComponent(aptUrl)).toContain("apartment");
+    expect(decodeURIComponent(aptUrl).toLowerCase()).not.toContain("skylong");
+
+    const refUrl = whatsappLinkFor("/areas/nungwi", "ZI-999");
+    expect(decodeURIComponent(refUrl)).toContain("ZI-999");
   });
   it("preserves overseas buyer guide attribution without choosing buyer preferences", () => {
     for (const path of ["/guides/zanzibar-off-plan-property", "/guides/buying-zanzibar-property-from-abroad", "/guides/zanzibar-managed-holiday-homes"]) {
