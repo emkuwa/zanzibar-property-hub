@@ -1,4 +1,4 @@
-import { currentAiReferral, trackEnquiryEntry } from "@/lib/gtag";
+import { currentAiReferral, trackEnquiryEntry, trackWhatsAppClick } from "@/lib/gtag";
 import { HOME_QUESTIONS as questions } from "@/content/business";
 import BrandFacts from "@/components/seo/BrandFacts";
 import { useEffect, useRef, useState } from "react";
@@ -224,7 +224,7 @@ export default function Index() {
                   Request My Property Shortlist <ArrowRight aria-hidden="true" />
                 </a>
                 <p className="hero-reassurance">One enquiry. ZanziInvest reviews your preferences first. No purchase commitment.</p>
-                <a className="hero-email" href="https://wa.me/255716002790?text=Hello%20ZanziInvest%2C%20I%20would%20like%20a%20private%20property%20shortlist." onClick={() => window.gtag?.("event", "enquiry_whatsapp_click", { placement: "hero" })}>Chat on WhatsApp <ArrowRight size={18} aria-hidden="true" /></a>
+                <a className="hero-email" href="https://wa.me/255716002790?text=Hello%20ZanziInvest%2C%20I%20would%20like%20a%20private%20property%20shortlist." target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick("hero")}>Chat on WhatsApp <ArrowRight size={18} aria-hidden="true" /></a>
               </div>
             </section>
             <section className="budget-section landing-container" aria-labelledby="budget-heading">
@@ -327,6 +327,10 @@ export default function Index() {
             <p className="eyebrow">Explore before you choose</p>
             <h2 id="guides-heading">Explore Zanzibar property guides</h2>
             <div className="seo-discovery-grid">
+              <a href="/areas/nungwi">Nungwi beachfront real estate checklist →</a>
+              <a href="/guides/nungwi-beachfront-serviced-apartments">Nungwi beachfront serviced apartments →</a>
+              <a href="/guides/nungwi-luxury-resort-villas">Nungwi luxury beachfront villas →</a>
+              <a href="/guides/zanzibar-zipa-leasehold-and-residency">Zanzibar ZIPA leasehold, residency &amp; closing costs →</a>
               <a href="/guides/zanzibar-off-plan-property">Off-plan property investment in Zanzibar →</a>
               <a href="/guides/buying-zanzibar-property-from-abroad">Buying Zanzibar property from abroad →</a>
               <a href="/guides/zanzibar-managed-holiday-homes">Holiday homes &amp; rental management →</a>
@@ -337,7 +341,6 @@ export default function Index() {
                 Compare Zanzibar property payment plans →
               </a>
               <a href="/blog/paje-vs-fumba">Paje vs Fumba →</a>
-              <a href="/areas/nungwi">Nungwi real estate buying guide →</a>
               <a href="/blog/gross-vs-net-rental-yield">Compare Zanzibar rental yield and running costs →</a>
               <a href="/pricing">Zanzibar property prices &amp; payment plans →</a>
             </div>

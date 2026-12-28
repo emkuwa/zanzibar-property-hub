@@ -1,8 +1,8 @@
-import { enquiryContext } from "@/lib/enquiry-context";
-import { currentAiReferral } from "@/lib/gtag";
+import { enquiryContext, whatsappLinkFor } from "@/lib/enquiry-context";
+import { currentAiReferral, trackWhatsAppClick } from "@/lib/gtag";
 import { fetchWithTimeout } from "@/lib/fetch-timeout";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Info, Loader2 } from "lucide-react";
+import { ArrowUpRight, Check, Info, Loader2, MessageCircle } from "lucide-react";
 import {
   AREAS,
   BUDGETS,
@@ -146,6 +146,15 @@ export default function ReferralForm({
             ZanziInvest will review your preferences first. We will request separate consent before introducing you to a selected developer.
           </span>
         </div>
+        <a
+          className="primary-button"
+          href={whatsappLinkFor(context?.path, reference)}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackWhatsAppClick("enquiry_success", context?.path)}
+        >
+          <MessageCircle size={18} aria-hidden="true" /> Continue on WhatsApp with Reference
+        </a>
         <a className="back-home-link" href="#home">
           Back to home
         </a>

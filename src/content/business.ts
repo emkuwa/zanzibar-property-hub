@@ -24,5 +24,5 @@ export const HOME_QUESTIONS = [
     "Email info@zanzibaba.com to stop contact or withdraw permission for a selected introduction. If you have already been introduced, you may also ask that developer to stop contact. Include your referral reference if you have it.",
   ],
 ];
-export const REVIEWED = "2026-12-27";
+export const REVIEWED = "2026-12-28";
 export const BUSINESS = { name: "Zanzibaba Company Limited", brand: "ZanziInvest by Zanzibaba", email: "info@zanzibaba.com", area: "Zanzibar, Tanzania" };

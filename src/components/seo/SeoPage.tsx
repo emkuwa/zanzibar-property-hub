@@ -1,6 +1,7 @@
-import { enquiryLinkFor } from "@/lib/enquiry-context";
+import { enquiryLinkFor, whatsappLinkFor } from "@/lib/enquiry-context";
+import { trackWhatsAppClick } from "@/lib/gtag";
 import { useEffect } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
 import {
   CONTENT_PAGES,
   HUBS,
@@ -178,15 +179,25 @@ export default function SeoPage({ path }: { path: string }) {
             </div>
             <aside className="seo-inline-cta">
               <div>
-                <strong>Find your Zanzibar off-plan options.</strong>
+                <strong>Request your private Zanzibar shortlist.</strong>
                 <p>
-                  Tell us your budget, preferred area and plans for the property.
-                  Talk to ZanziInvest about prices, payment plans and next steps.
+                  Share your budget, preferred area and investment goals. ZanziInvest reviews suitable options privately first and confirms prices, payment plans and next steps before any developer introduction.
                 </p>
               </div>
-              <a href={enquiryLinkFor(path)} className="primary-button">
-                Get Prices &amp; Payment Plans <ArrowRight aria-hidden="true" />
-              </a>
+              <div className="seo-cta-actions">
+                <a href={enquiryLinkFor(path)} className="primary-button">
+                  Request Private Shortlist <ArrowRight aria-hidden="true" />
+                </a>
+                <a
+                  href={whatsappLinkFor(path)}
+                  className="seo-whatsapp-button"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("seo_guide", path)}
+                >
+                  <MessageCircle size={18} aria-hidden="true" /> Chat on WhatsApp
+                </a>
+              </div>
             </aside>
             <div className="seo-prose">
               {page.sections.map((s) => (

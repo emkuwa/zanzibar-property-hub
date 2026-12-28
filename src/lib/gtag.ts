@@ -51,3 +51,17 @@ export function trackEnquiryEntry(placement: "hero" | "faq" | "budget" | "projec
     ...(engine ? { ai_referral_engine: engine } : {}),
   });
 }
+
+/** Counts WhatsApp qualification entry clicks; never sends contact data or reference IDs. */
+export function trackWhatsAppClick(
+  placement: "hero" | "seo_guide" | "enquiry_success",
+  guidePath?: string,
+) {
+  if (typeof window === "undefined") return;
+  const engine = currentAiReferral();
+  window.gtag?.("event", "enquiry_whatsapp_click", {
+    placement,
+    ...(guidePath ? { enquiry_guide: guidePath } : {}),
+    ...(engine ? { ai_referral_engine: engine } : {}),
+  });
+}
